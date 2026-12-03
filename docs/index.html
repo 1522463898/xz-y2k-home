@@ -1,0 +1,2980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>★XZ·OS 的个人主页★ ~欢迎光临哦~</title>
+<meta name="description" content="XZ·OS（小周）的千禧年风格个人主页：Minecraft 建筑、Vibe Coding、全栈开发与网站作品。">
+<meta name="author" content="XZ·OS">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23001040'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%2335d6ff' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='26' font-weight='700' fill='%23ffe066' text-anchor='middle'%3EXZ%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================
+   XZ·OS · 千禧年个人主页
+   Win98 窗口 / QQ空间三栏 / LED 计数器 / 千千静听 / 像素宠物
+   ========================================================== */
+* { box-sizing: border-box; }
+
+body.theme-ice {
+  --sky1:#031345; --sky2:#0a3a9e; --sky3:#04175a;
+  --glow:rgba(73,150,255,.55);
+  --board1:rgba(8,29,92,.95); --board2:rgba(4,17,60,.97);
+  --banner1:#05256b; --banner2:#0b46b8; --banner3:#031344;
+  --title1:#3f8bff; --title2:#06297a;
+  --title-fg:#ffe066;
+  --accent:#35d6ff; --accent2:#ff5fa8;
+  --win-face:#ece9d8;
+  --deco-tint:rgba(80,160,255,.5);
+  --badge1:#0b3d9c; --badge2:#031a4b;
+}
+
+body.theme-pink {
+  --sky1:#2b0626; --sky2:#84185f; --sky3:#3a0730;
+  --glow:rgba(255,110,190,.45);
+  --board1:rgba(76,10,55,.95); --board2:rgba(40,4,30,.97);
+  --banner1:#6b0f4d; --banner2:#c2257c; --banner3:#3a0428;
+  --title1:#ff6bb5; --title2:#8c0f52;
+  --title-fg:#fff3a8;
+  --accent:#ffd166; --accent2:#67e8f9;
+  --win-face:#f3e8dc;
+  --deco-tint:rgba(255,120,190,.5);
+  --badge1:#a01e63; --badge2:#4a0a2c;
+}
+
+body.theme-violet {
+  --sky1:#0a0620; --sky2:#3b1282; --sky3:#120a33;
+  --glow:rgba(168,120,255,.5);
+  --board1:rgba(35,17,76,.95); --board2:rgba(18,8,44,.97);
+  --banner1:#2a0b5e; --banner2:#6d28d9; --banner3:#160735;
+  --title1:#9f6bff; --title2:#3b0d8a;
+  --title-fg:#e9d5ff;
+  --accent:#f0abfc; --accent2:#f9a8d4;
+  --win-face:#e9e4f2;
+  --deco-tint:rgba(160,110,255,.5);
+  --badge1:#4c1d95; --badge2:#1e0a42;
+}
+
+body.theme-grass {
+  --sky1:#02160f; --sky2:#0a4a2c; --sky3:#031d14;
+  --glow:rgba(120,220,130,.4);
+  --board1:rgba(6,37,26,.95); --board2:rgba(3,20,14,.97);
+  --banner1:#0c3b22; --banner2:#1c7a45; --banner3:#041b10;
+  --title1:#3fae5c; --title2:#0a3d1f;
+  --title-fg:#d9ff8a;
+  --accent:#a6ff4d; --accent2:#ffcf5c;
+  --win-face:#e6e9da;
+  --deco-tint:rgba(100,220,120,.45);
+  --badge1:#155c33; --badge2:#052616;
+}
+
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 52px; }
+
+body {
+  margin: 0;
+  padding: 0 0 70px;
+  font-family: "SimSun", "宋体", "NSimSun", serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #000;
+  background-color: var(--sky1);
+  background-image:
+    radial-gradient(1100px 620px at 50% -8%, var(--glow) 0%, rgba(255,255,255,0) 65%),
+    linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 55%, var(--sky3) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(190,225,255,.4) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(160,220,255,.28) 1.4px, transparent 2px);
+  background-size: 170px 170px, 113px 113px, 263px 263px;
+  background-position: 0 0, 54px 63px, 91px 21px;
+  animation: starDrift 140s linear infinite;
+}
+@keyframes starDrift {
+  to { background-position: 170px 170px, 167px 176px, 354px 284px; }
+}
+
+a { color: #0000c0; text-decoration: underline; }
+a:visited { color: #800080; }
+a:hover { color: #c00; background: #ffffcc; }
+img { border: 0; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+::selection { background: #ff6bb5; color: #fff; }
+
+/* ============ 页面外壳（假装是一个 IE 窗口） ============ */
+.page-shell {
+  position: relative;
+  z-index: 2;
+  width: 1040px;
+  max-width: calc(100% - 24px);
+  margin: 16px auto 0;
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow:
+    inset 1px 1px 0 #fff, inset -1px -1px 0 #808080,
+    6px 6px 0 rgba(0,0,0,.45),
+    0 0 40px rgba(60,150,255,.35);
+}
+
+/* IE 菜单栏 / 工具栏 */
+.ie-menubar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 2px 8px;
+  background: #ece9d8;
+  border-bottom: 1px solid #aca899;
+  font-family: Tahoma, "SimSun", sans-serif;
+  font-size: 11px;
+  color: #333;
+  user-select: none;
+}
+.ie-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: #ece9d8;
+  border-bottom: 1px solid #808080;
+  font-family: Tahoma, "SimSun", sans-serif;
+  font-size: 11px;
+}
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 4px;
+  background: #ece9d8;
+  border: 1px solid transparent;
+  color: #333;
+  user-select: none;
+}
+.tb-btn:hover { border-color: #fff #808080 #808080 #fff; background: #f5f3e8; }
+.tb-btn:active { border-color: #808080 #fff #fff #808080; }
+.tb-sep { width: 1px; height: 18px; background: #aca899; margin: 0 4px; }
+.addr-row { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
+.addr-label { color: #444; white-space: nowrap; }
+.addr-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 21px;
+  padding: 0 5px;
+  background: #fff;
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px 1px rgba(0,0,0,.18);
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  color: #000;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ie-e {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: bold;
+  color: #1a63d8;
+  font-size: 15px;
+  line-height: 1;
+}
+.tb-go { border: 1px solid #808080; background: #ece9d8; padding: 0 8px; height: 21px; }
+
+/* ============ Banner ============ */
+.site-banner {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  border-bottom: 2px solid #000;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.18)),
+    linear-gradient(180deg, var(--banner1) 0%, var(--banner2) 48%, var(--banner3) 100%);
+}
+.site-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.85) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(190,230,255,.5) 1px, transparent 1.5px);
+  background-size: 83px 83px, 137px 137px;
+  background-position: 11px 7px, 50px 39px;
+  opacity: .55;
+  animation: starDrift 90s linear infinite;
+}
+.site-banner::after {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -35%;
+  width: 34%;
+  height: 260%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: rotate(22deg);
+  animation: shineSweep 9s linear infinite;
+}
+@keyframes shineSweep {
+  0% { left: -40%; }
+  60%, 100% { left: 130%; }
+}
+.banner-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px 12px;
+}
+.site-title {
+  font-family: "华文行楷", "STXingkai", "KaiTi", "楷体", serif;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: 4px;
+  color: var(--title-fg);
+  animation: titleHue 8s linear infinite;
+}
+@keyframes titleHue {
+  0%, 100% { color:#ffe066; text-shadow: 2px 2px 0 #ff2e93, -1px -1px 0 #fff, 0 0 14px rgba(255,224,102,.5); }
+  25% { color:#8ff7ff; text-shadow: 2px 2px 0 #7c3aed, -1px -1px 0 #fff, 0 0 14px rgba(143,247,255,.5); }
+  50% { color:#ffb3e6; text-shadow: 2px 2px 0 #0b47c4, -1px -1px 0 #fff, 0 0 14px rgba(255,179,230,.5); }
+  75% { color:#d9ff8a; text-shadow: 2px 2px 0 #d9480f, -1px -1px 0 #fff, 0 0 14px rgba(217,255,138,.5); }
+}
+.banner-tagline {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #cfe8ff;
+  text-shadow: 1px 1px 0 rgba(0,0,0,.5);
+}
+.ver-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 16px;
+  color: #3b0764;
+  background: linear-gradient(180deg,#fff7b0,#ffd43b);
+  border: 1px solid #000;
+  box-shadow: 1px 1px 0 rgba(0,0,0,.4);
+  vertical-align: 1px;
+}
+.banner-card {
+  flex: 0 0 auto;
+  min-width: 258px;
+  padding: 7px 10px;
+  color: #111;
+  background: #fffdf0;
+  border: 2px solid #000;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0,0,0,.35);
+  transform: rotate(1deg);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.banner-card .bc-title {
+  font-weight: bold;
+  color: #c00;
+  border-bottom: 1px dotted #c99;
+  padding-bottom: 2px;
+  margin-bottom: 3px;
+}
+.banner-card b { color: #000080; }
+.banner-card .bc-tip { color: #666; font-size: 11px; }
+
+/* 跑马灯 */
+.marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #fffbd0;
+  border-top: 1px solid #000;
+  padding: 4px 0;
+  font-size: 12px;
+  color: #000080;
+}
+.marquee-track { display: inline-flex; animation: marqueeScroll 36s linear infinite; will-change: transform; }
+.marquee-track:hover { animation-play-state: paused; }
+.mq-group { display: inline-flex; flex: 0 0 auto; }
+.mq-group span { padding: 0 20px; }
+.mq-group .hl { color: #c00; font-weight: bold; }
+.mq-group .gr { color: #060; }
+.mq-group .bl { color: #00c; }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============ 主导航 ============ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: #ece9d8;
+  border-bottom: 2px solid #000;
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+.site-nav a {
+  display: inline-block;
+  padding: 4px 12px;
+  color: #000;
+  text-decoration: none;
+  font-size: 13px;
+  background: linear-gradient(180deg,#fff 0%,#d4d0c8 100%);
+  border: 2px solid #000;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  white-space: nowrap;
+}
+.site-nav a:hover { background: linear-gradient(180deg,#ffffcc,#ffdd88); color: #c00; }
+.site-nav a:active { transform: translate(1px,1px); box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff; }
+.site-nav a.cur {
+  color: #fff;
+  background: linear-gradient(180deg, var(--title1), var(--title2));
+  text-shadow: 1px 1px 0 rgba(0,0,0,.5);
+}
+.site-nav a .nav-new {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 3px;
+  font-size: 9px;
+  line-height: 12px;
+  color: #fff;
+  background: #f00;
+  vertical-align: 3px;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: .25; } }
+
+/* 系统状态条 */
+.sys-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  color: #444;
+  background: #f4f4e8;
+  border-bottom: 1px solid #b8b8a8;
+}
+.sys-strip .dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 4px #22c55e;
+  animation: dotPulse 1.6s ease-in-out infinite;
+}
+@keyframes dotPulse { 50% { opacity: .35; } }
+.sys-badge {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 15px;
+  color: #8a5a00;
+  background: #fff0b3;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 #fff;
+}
+
+/* ============ 三栏主体 ============ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 216px minmax(0,1fr) 226px;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--sky3);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.42) 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 58%, rgba(255,255,255,.26) 1px, transparent 1.5px),
+    radial-gradient(circle at 46% 84%, rgba(190,230,255,.22) 1.2px, transparent 1.7px),
+    linear-gradient(180deg, var(--board1), var(--board2));
+  background-size: 190px 190px, 260px 260px, 320px 320px, auto;
+  border-bottom: 2px solid #000;
+}
+.left-col, .center-col, .right-col { min-width: 0; }
+
+/* ============ Win98 窗口 ============ */
+.win98 {
+  background: var(--win-face);
+  border: 2px solid #000;
+  box-shadow:
+    inset 1px 1px 0 #fff, inset -1px -1px 0 #808080,
+    4px 5px 0 rgba(0,0,0,.38);
+  margin-bottom: 8px;
+}
+.win98:last-child { margin-bottom: 0; }
+.win-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 5px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  text-shadow: 1px 1px 0 rgba(0,0,0,.6);
+  background: linear-gradient(180deg, var(--title1) 0%, var(--title2) 100%);
+  border-bottom: 1px solid #000;
+  user-select: none;
+}
+.win-title .wt-name { display: flex; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.win-title .wt-icon { margin-right: 5px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
+.win-title .wt-btns { display: flex; gap: 2px; flex: 0 0 auto; }
+.wt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px; height: 15px;
+  color: #000;
+  font-size: 10px;
+  line-height: 1;
+  text-shadow: none;
+  background: var(--win-face);
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+}
+.wt-btn.x { color: #c00; font-weight: bold; }
+.win-body {
+  margin: 3px;
+  padding: 8px;
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.win-body.flush { padding: 0; }
+.win-body.soft { background: #fbfbff; }
+
+/* 通用按钮 / 表单 */
+.old-btn {
+  display: inline-block;
+  padding: 2px 10px;
+  color: #000;
+  background: linear-gradient(180deg,#fff 0%,#ccc 100%);
+  border: 2px solid #000;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  font-size: 12px;
+  line-height: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.old-btn:hover { background: linear-gradient(180deg,#ffffcc,#ffe08a); color: #000; }
+.old-btn:active { transform: translate(1px,1px); box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff; }
+.old-btn.primary { background: linear-gradient(180deg,#ffd35c 0%,#ff9a1f 100%); font-weight: bold; }
+.old-btn.pink { background: linear-gradient(180deg,#ffc2e0 0%,#ff8ac4 100%); color: #7a0040; font-weight: bold; }
+.old-btn:disabled { color: #777; background: #ddd; cursor: default; transform: none; }
+input[type="text"], input[type="password"], textarea, select {
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #fff;
+  padding: 2px 4px;
+  font-size: 12px;
+  outline: none;
+}
+input[type="text"]:focus, textarea:focus { background: #fffff0; }
+input[type="radio"] { accent-color: #0b46b8; }
+
+/* ============ 左栏：个人资料 ============ */
+.avatar-box {
+  position: relative;
+  padding: 8px 6px 7px;
+  text-align: center;
+  background: linear-gradient(180deg,#fff3fa 0%,#ffe0f0 55%,#e8f3ff 100%);
+  border: 2px solid #ff77b9;
+  margin-bottom: 8px;
+}
+.avatar-frame {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 7px;
+  padding: 3px;
+  background: linear-gradient(135deg,#ffe066,#ff5fa8 35%,#36d7ff 70%,#a6ff4d);
+  box-shadow: 0 0 0 2px #000, 0 0 16px rgba(255,95,168,.6);
+}
+.avatar-frame img {
+  width: 100%; height: 100%;
+  display: block;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #fff;
+}
+.avatar-frame .spark {
+  position: absolute;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: 0 0 4px #fff, 0 0 8px #ff5fa8;
+  animation: sparkle 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.avatar-frame .sp1 { top: 2px; left: 4px; }
+.avatar-frame .sp2 { bottom: 2px; right: 4px; animation-delay: .9s; }
+@keyframes sparkle { 0%,100% { opacity: .25; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.25); } }
+.online-pill {
+  position: absolute;
+  right: -8px;
+  bottom: 6px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 15px;
+  color: #fff;
+  background: #12b76a;
+  border: 1px solid #000;
+  box-shadow: 1px 1px 0 rgba(0,0,0,.35);
+}
+.online-pill::before { content: "●"; color: #d1fadf; margin-right: 2px; font-size: 8px; }
+.nickname {
+  font-family: "KaiTi","楷体",serif;
+  font-size: 19px;
+  font-weight: bold;
+  color: #c0006a;
+  text-decoration: underline dotted #f69;
+  line-height: 1.4;
+}
+.nick-sub { font-size: 11px; color: #555; margin-top: 1px; }
+.signature {
+  margin: 7px 0 6px;
+  padding: 6px 6px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #7a1a5c;
+  background: #fff7fc;
+  border: 1px dashed #d48ab4;
+  text-align: center;
+}
+.info-tbl { width: 100%; font-size: 12px; border-collapse: collapse; }
+.info-tbl td { padding: 3px 3px; border-bottom: 1px dotted #ccc; vertical-align: top; }
+.info-tbl td:first-child {
+  width: 48px;
+  color: #000080;
+  font-weight: bold;
+  background: #f0f0ff;
+  white-space: nowrap;
+}
+.info-tbl td:last-child { color: #333; word-break: break-all; }
+.info-tbl a { color: #0055aa; }
+
+/* LED 计数器 */
+.counter-wrap {
+  margin: 8px 0 4px;
+  padding: 7px 4px 6px;
+  text-align: center;
+  background: #000;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+.counter-label { font-size: 10px; letter-spacing: 1px; color: #39ff6a; }
+.counter-digits { display: inline-flex; gap: 2px; justify-content: center; margin: 3px 0; }
+.digit {
+  width: 19px;
+  height: 27px;
+  color: #ff2d2d;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 27px;
+  text-align: center;
+  background: #140000;
+  border: 1px solid #4a1a1a;
+  text-shadow: 0 0 4px #ff0000, 0 0 9px #ff0000;
+}
+.counter-today { margin-top: 3px; font-size: 10px; color: #6ff; }
+.counter-today b { color: #ffe066; }
+.online-box {
+  margin-top: 5px;
+  padding: 3px 5px;
+  font-size: 11px;
+  color: #06610f;
+  text-align: center;
+  background: #e4ffe5;
+  border: 1px solid #0a9a2f;
+}
+.online-box b { color: #c00; font-size: 13px; }
+
+/* 圆点列表 / 链接 */
+.side-list { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+.side-list li {
+  padding: 3px 4px 3px 16px;
+  border-bottom: 1px dotted #b9c6e8;
+  background: linear-gradient(90deg, rgba(53,214,255,.08), transparent 60%);
+  position: relative;
+}
+.side-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px; top: 50%;
+  width: 6px; height: 6px;
+  margin-top: -3px;
+  background: var(--accent);
+  border: 1px solid #004;
+  box-shadow: 1px 1px 0 rgba(0,0,0,.25);
+}
+.side-list a { text-decoration: none; color: #0044aa; }
+.side-list a:hover { color: #c00; background: #ffffcc; text-decoration: underline; }
+.side-list .tag-new {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 2px;
+  font-size: 9px;
+  line-height: 11px;
+  color: #fff;
+  background: #f00;
+  vertical-align: 2px;
+  animation: blink 1s steps(2) infinite;
+}
+.side-list .muted { color: #8a8a8a; font-size: 10px; margin-left: 2px; }
+
+/* 友链 */
+.blogroll-card { display: flex; gap: 6px; align-items: center; padding: 5px 4px; border: 1px solid #c9d4ea; background: #f7faff; margin-bottom: 6px; }
+.blogroll-avatar {
+  flex: 0 0 38px;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg,#e0ffe8,#fff6c9);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #88a, 2px 2px 0 rgba(0,0,0,.15);
+}
+.blogroll-info { flex: 1; min-width: 0; font-size: 11px; }
+.blogroll-name { font-weight: bold; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blogroll-slogan { color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blogroll-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 3px; }
+.press-btn { padding: 0 6px; font-size: 10px; line-height: 16px; color: #8b0058; background: linear-gradient(180deg,#ffd6ec,#ff9ccb); border: 1px outset #ff9ccb; }
+.press-btn:active { border-style: inset; }
+.press-btn:disabled { color: #777; background: #eee; border-style: inset; }
+.br-hits { color: #0055aa; font-size: 10px; }
+
+/* ============ 中栏 ============ */
+.hero-postcard {
+  position: relative;
+  padding: 12px 12px 10px;
+  text-align: center;
+  background: linear-gradient(180deg,#fff8ff 0%,#ffecf7 48%,#e9f3ff 100%);
+  border: 2px dashed #ff8ac4;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.hero-postcard::before, .hero-postcard::after {
+  content: "🌹";
+  position: absolute;
+  font-size: 26px;
+  animation: sway 2.8s ease-in-out infinite;
+  opacity: .9;
+}
+.hero-postcard::before { top: 4px; left: 7px; }
+.hero-postcard::after { bottom: 4px; right: 7px; animation-delay: 1.3s; }
+@keyframes sway { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.hero-title {
+  font-family: "华文彩云","STCaiyun","华文行楷","KaiTi",serif;
+  font-size: 26px;
+  line-height: 1.35;
+  color: #cc0066;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 0 #fff, 2px 2px 0 #ffc2e0, 0 0 10px rgba(255,102,170,.35);
+}
+.hero-sub { margin-top: 3px; font-size: 12px; color: #33507a; }
+.hero-sub b { color: #c0006a; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 7px; }
+.hero-tags span {
+  padding: 0 7px;
+  font-size: 10px;
+  line-height: 17px;
+  color: #fff;
+  background: linear-gradient(180deg,#5aa7ff,#1b5ecb);
+  border: 1px solid #000;
+  box-shadow: 1px 1px 0 rgba(0,0,0,.3);
+}
+.hero-tags span:nth-child(2n) { background: linear-gradient(180deg,#ff9acb,#d63384); }
+.hero-tags span:nth-child(3n) { background: linear-gradient(180deg,#8ee06a,#2f8f3f); }
+
+/* DOS 打字机 */
+.typing-line {
+  min-height: 96px;
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  color: #39ff6a;
+  background: #03130a;
+  border: 2px solid #35d6ff;
+  box-shadow: inset 0 0 12px rgba(57,255,106,.12);
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-all;
+  text-shadow: 0 0 4px rgba(57,255,106,.6);
+}
+.typing-line .cursor {
+  display: inline-block;
+  width: 8px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #39ff6a;
+  box-shadow: 0 0 6px #39ff6a;
+  animation: cursorBlink .8s steps(2) infinite;
+}
+@keyframes cursorBlink { 50% { opacity: 0; } }
+
+/* 公告 */
+.notice {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 8px 10px 7px;
+  background: #fffbe0;
+  border: 1px solid #d4b106;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.18);
+}
+.notice-title {
+  display: inline-block;
+  margin: -2px 0 4px;
+  padding: 0 7px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  background: #e8590c;
+  border: 1px solid #000;
+  transform: rotate(-1deg);
+}
+.notice ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.85; }
+.notice li::marker { color: #e8590c; }
+.notice b { color: #c00; }
+
+/* 数据条 */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #f4f8ff;
+  border: 1px solid #9fb4d8;
+  margin-bottom: 8px;
+}
+.stats-row .stat {
+  padding: 5px 3px;
+  text-align: center;
+  border-right: 1px dotted #9fb4d8;
+}
+.stats-row .stat:last-child { border-right: 0; }
+.stats-row .num { display: block; font-family: "Courier New", monospace; font-size: 19px; font-weight: bold; color: #c0006a; line-height: 1.25; }
+.stats-row .lbl { font-size: 10px; color: #55688a; }
+
+/* 关于我 */
+.about-lead {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #222;
+  padding: 2px 0 6px;
+}
+.about-lead b { color: #0b46b8; }
+.hl-pink { color: #c0006a; font-weight: bold; }
+.hl-blue { color: #0055cc; font-weight: bold; }
+.about-cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; align-items: start; }
+.skill-row { margin-bottom: 5px; font-size: 11px; }
+.skill-label { display: flex; justify-content: space-between; line-height: 1.6; color: #333; }
+.skill-label b { color: #0b46b8; }
+.skill-track {
+  height: 12px;
+  padding: 1px;
+  background: #e6e6e6;
+  border: 1px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+.skill-fill {
+  height: 100%;
+  width: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 4px, transparent 4px 8px),
+    linear-gradient(90deg,#35d6ff,#0b46b8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+  transition: width 1s cubic-bezier(.22,1,.36,1);
+}
+.skill-fill.pink { background: repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px), linear-gradient(90deg,#ffb3d0,#d63384); }
+.skill-fill.green { background: repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px), linear-gradient(90deg,#a6ff4d,#1f7a3a); }
+.gear-box {
+  padding: 6px;
+  background: #fffdf2;
+  border: 1px dashed #d4b106;
+  font-size: 11px;
+}
+.gear-box h4 { margin: 0 0 4px; font-size: 12px; color: #8a5a00; }
+.gear-box table { width: 100%; border-collapse: collapse; }
+.gear-box td { padding: 2px 0; border-bottom: 1px dotted #e0d3a8; vertical-align: top; }
+.gear-box td:first-child { width: 64px; color: #7a5c00; font-weight: bold; }
+.mini-note { margin-top: 5px; font-size: 10px; color: #777; }
+
+/* 网站展示表格 */
+.site-tbl { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+.site-tbl th {
+  padding: 4px 6px;
+  color: #fff;
+  font-weight: bold;
+  text-align: left;
+  background: linear-gradient(180deg,#4d92e8,#1b56b3);
+  border: 1px solid #0b2f66;
+  white-space: nowrap;
+}
+.site-tbl td { padding: 5px 6px; border: 1px solid #9fb4d8; vertical-align: middle; }
+.site-tbl tr:nth-child(even) td { background: #f2f6fd; }
+.site-tbl tr:hover td { background: #ffffdd; }
+.site-tbl .no { width: 34px; color: #888; font-family: "Courier New", monospace; }
+.site-tbl .date { width: 74px; color: #666; font-size: 11px; white-space: nowrap; }
+.site-tbl .name { width: 150px; font-weight: bold; }
+.site-tbl .name a { color: #0044aa; }
+.site-tbl .desc { color: #333; }
+.site-tbl .act { width: 64px; text-align: center; }
+.mini-link {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 16px;
+  color: #0044aa;
+  background: linear-gradient(180deg,#fff,#dce6f7);
+  border: 1px solid #7d96bd;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mini-link:hover { background: #ffffcc; color: #c00; }
+.status-pill {
+  display: inline-block;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 15px;
+  border: 1px solid #000;
+  white-space: nowrap;
+}
+.status-pill.on { color: #06610f; background: #d9ffe0; }
+.status-pill.open { color: #8a4b00; background: #fff0b3; }
+.status-pill.gh { color: #333; background: #e9e9e9; }
+.tbl-foot { margin-top: 6px; font-size: 11px; color: #666; text-align: right; }
+
+/* 网络日记 */
+.diary-tabs { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 7px; }
+.d-tab {
+  padding: 1px 9px;
+  font-size: 11px;
+  color: #333;
+  background: #f2f2f2;
+  border: 1px solid #888;
+  box-shadow: inset 1px 1px 0 #fff;
+}
+.d-tab:hover { background: #ffffcc; }
+.d-tab.active {
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(180deg,#ff77b9,#c2185b);
+  border-color: #8c0f52;
+}
+.diary-card {
+  margin-bottom: 8px;
+  padding: 7px 9px;
+  background: #fffdfd;
+  border: 1px solid #d8c8d8;
+  border-left: 5px solid #ff77b9;
+}
+.diary-card:last-child { margin-bottom: 0; }
+.diary-card[data-cat="技术"] { border-left-color: #3b82f6; }
+.diary-card[data-cat="MC"] { border-left-color: #45b649; }
+.diary-card[data-cat="游戏"] { border-left-color: #f59e0b; }
+.diary-card[data-cat="生活"] { border-left-color: #a855f7; }
+.d-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cat-tag {
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 16px;
+  color: #fff;
+  border: 1px solid #000;
+  background: #666;
+  white-space: nowrap;
+}
+.cat-tag.技术 { background: linear-gradient(180deg,#60a5fa,#1d4ed8); }
+.cat-tag.MC { background: linear-gradient(180deg,#86e06a,#1f7a3a); }
+.cat-tag.游戏 { background: linear-gradient(180deg,#fbbf24,#b45309); }
+.cat-tag.生活 { background: linear-gradient(180deg,#c084fc,#6d28d9); }
+.d-title { flex: 1; min-width: 0; font-size: 14px; font-weight: bold; color: #000080; }
+.d-mood { font-size: 17px; line-height: 1; }
+.d-meta { margin: 2px 0 4px; font-size: 10px; color: #888; }
+.d-meta .sep { margin: 0 5px; color: #ccc; }
+.d-body { font-size: 13px; line-height: 1.9; color: #222; }
+.d-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px dashed #ddd;
+  font-size: 11px;
+}
+.like-btn {
+  padding: 1px 8px;
+  font-size: 11px;
+  color: #8b0048;
+  background: linear-gradient(180deg,#ffd6ec,#ff9ccb);
+  border: 2px outset #ff9ccb;
+}
+.like-btn:active { border-style: inset; }
+.like-btn.liked { color: #666; background: #eee; border-style: inset; cursor: default; }
+.d-actions a { color: #0055aa; }
+
+/* 留言板 */
+.gb-count { margin-left: 4px; font-weight: normal; font-size: 11px; color: #ffe066; }
+.gb-post {
+  display: grid;
+  grid-template-columns: 62px minmax(0,1fr);
+  gap: 7px;
+  padding: 7px;
+  margin-bottom: 7px;
+  background: #f3f8ff;
+  border: 1px solid #8fb0da;
+  align-items: start;
+}
+.gb-post.fresh { animation: freshFlash 1.4s ease-out; }
+@keyframes freshFlash { 0% { background: #fff3b0; box-shadow: 0 0 0 2px #ffb703; } 100% { background: #f3f8ff; box-shadow: none; } }
+.gb-avatar {
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  background: linear-gradient(135deg,#fff6c9,#ffd6ec);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #789, 2px 2px 0 rgba(0,0,0,.15);
+}
+.gb-head {
+  padding-bottom: 2px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  color: #777;
+  border-bottom: 1px dotted #9fb4d8;
+}
+.gb-head .user { color: #0044aa; font-weight: bold; font-size: 12px; }
+.gb-floor {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 9px;
+  line-height: 14px;
+  color: #fff;
+  background: #f76707;
+  vertical-align: 1px;
+}
+.gb-time { float: right; color: #888; font-size: 10px; }
+.gb-body { font-size: 12.5px; line-height: 1.8; color: #111; word-break: break-word; }
+.gb-owner-reply {
+  margin-top: 5px;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: #5a0030;
+  background: linear-gradient(90deg, rgba(255,215,235,.8), rgba(255,245,250,.5));
+  border-left: 3px solid #ff77b9;
+}
+.gb-owner-reply b { color: #c0006a; }
+.gb-form {
+  margin-top: 9px;
+  padding: 7px;
+  font-size: 12px;
+  background: #f2f2ea;
+  border: 1px solid #999;
+}
+.gb-form-title { margin-bottom: 4px; font-weight: bold; color: #000080; }
+.gb-form-grid { display: grid; grid-template-columns: 62px 1fr; gap: 4px 5px; align-items: center; }
+.gb-form-grid label { color: #333; }
+.gb-form-grid .full { grid-column: 1 / -1; }
+.gb-form textarea { width: 100%; resize: vertical; font-family: "SimSun", serif; line-height: 1.7; }
+.gb-form-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gb-form-actions .hint { font-size: 10px; color: #888; }
+#gbResult { color: #06610f; font-weight: bold; font-size: 11px; }
+
+/* 闪亮分割线 */
+.bling-divider {
+  position: relative;
+  height: 13px;
+  margin: 9px 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 6px, transparent 6px 14px),
+    linear-gradient(90deg,#ff3399,#ffcc00,#33ccff,#9966ff,#ff66cc);
+  border: 1px solid #000;
+  box-shadow: 0 0 8px rgba(255,102,204,.7), inset 0 1px 0 #fff;
+}
+.bling-divider::after {
+  content: "✦ ✦ ✦";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 3px #ff0066, 0 0 6px #fff;
+}
+
+/* ============ 右栏 ============ */
+.player {
+  padding: 5px;
+  color: #39ff6a;
+  background: #141428;
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #4a4a6a, inset -2px -2px 0 #000;
+  font-family: "Courier New", monospace;
+}
+.pl-title { display: flex; justify-content: space-between; font-size: 10px; color: #6ff; margin-bottom: 3px; letter-spacing: .5px; }
+.pl-title .pl-state { color: #ffe066; }
+.pl-lcd {
+  padding: 5px;
+  background: #04120a;
+  border: 2px solid;
+  border-color: #0a5a2a #39ff6a #39ff6a #0a5a2a;
+  box-shadow: inset 0 0 10px rgba(57,255,106,.16);
+}
+.pl-song {
+  overflow: hidden;
+  height: 17px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #39ff6a;
+  border-bottom: 1px dotted #0a5a2a;
+}
+.pl-song span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: songScroll 14s linear infinite;
+}
+@keyframes songScroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.spectrum {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 26px;
+  margin-bottom: 3px;
+  padding: 2px;
+  background: #000;
+  border: 1px solid #0a5a2a;
+}
+.spectrum .bar {
+  flex: 1;
+  height: 100%;
+  transform: scaleY(.12);
+  transform-origin: bottom;
+  background: linear-gradient(180deg,#ff3b3b 0%,#ffd43b 28%,#39ff6a 62%,#0affc0 100%);
+  animation: eqBounce .62s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.player.playing .spectrum .bar { animation-play-state: running; }
+.spectrum .bar:nth-child(1) { animation-delay: -.10s; }
+.spectrum .bar:nth-child(2) { animation-delay: -.32s; }
+.spectrum .bar:nth-child(3) { animation-delay: -.48s; }
+.spectrum .bar:nth-child(4) { animation-delay: -.18s; }
+.spectrum .bar:nth-child(5) { animation-delay: -.40s; }
+.spectrum .bar:nth-child(6) { animation-delay: -.05s; }
+.spectrum .bar:nth-child(7) { animation-delay: -.36s; }
+.spectrum .bar:nth-child(8) { animation-delay: -.22s; }
+.spectrum .bar:nth-child(9) { animation-delay: -.44s; }
+.spectrum .bar:nth-child(10) { animation-delay: -.14s; }
+.spectrum .bar:nth-child(11) { animation-delay: -.30s; }
+.spectrum .bar:nth-child(12) { animation-delay: -.08s; }
+@keyframes eqBounce { 0% { transform: scaleY(.12); } 100% { transform: scaleY(1); } }
+.pl-time { font-size: 10px; text-align: right; color: #ffe066; }
+.pl-controls { display: flex; justify-content: center; gap: 4px; margin: 4px 0 3px; }
+.pl-btn {
+  min-width: 30px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #000;
+  background: linear-gradient(180deg,#ddd,#888);
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #555;
+}
+.pl-btn:active { box-shadow: inset 1px 1px 0 #555, inset -1px -1px 0 #fff; transform: translate(1px,1px); }
+.pl-btn.play { color: #064; font-weight: bold; }
+.pl-btn.stop { color: #a00; font-weight: bold; }
+.playlist { list-style: none; margin: 3px 0 0; padding: 3px; background: #0a0a18; border: 1px solid #333; font-size: 10px; }
+.playlist li { padding: 1px 3px; color: #8fa; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playlist li:hover { background: #1e3a2a; }
+.playlist li.active { color: #ffe066; background: #123a22; }
+.playlist li .idx { color: #6a8; margin-right: 4px; }
+.pl-note { margin-top: 3px; font-size: 9px; color: #7a9; text-align: center; }
+
+/* 日历 */
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-size: 11px; }
+.cal-head button { padding: 0 5px; font-size: 10px; line-height: 16px; border: 1px solid #666; background: #f0f0f0; }
+.cal-head #calCaption { font-weight: bold; color: #0b46b8; }
+.mini-cal { width: 100%; border-collapse: collapse; font-size: 10px; text-align: center; }
+.mini-cal th { padding: 1px 0; color: #333; background: #e9eef8; border: 1px solid #b7c4dc; }
+.mini-cal th.sun { color: #c00; }
+.mini-cal th.sat { color: #00c; }
+.mini-cal td { width: 14%; padding: 1px 0; background: #fff; border: 1px solid #d4dced; }
+.mini-cal td.empty { background: #f4f4f4; }
+.mini-cal td.sun { color: #c00; }
+.mini-cal td.sat { color: #00c; }
+.mini-cal td.today { color: #fff; font-weight: bold; background: #e03131; animation: todayBlink 1s steps(2) infinite; }
+@keyframes todayBlink { 50% { background: #ff922b; } }
+.cal-tip { margin-top: 3px; font-size: 9px; color: #888; text-align: center; }
+
+/* 天气 */
+.weather-box {
+  padding: 6px;
+  text-align: center;
+  background: linear-gradient(180deg,#d6f4ff 0%,#a8d8ff 100%);
+  border: 1px solid #6aa6d8;
+}
+.weather-city { font-size: 11px; font-weight: bold; color: #035; }
+.weather-icon { font-size: 38px; line-height: 1.15; }
+.weather-temp { font-family: "Arial", sans-serif; font-size: 22px; font-weight: bold; color: #0066cc; line-height: 1.2; }
+.weather-desc { font-size: 11px; color: #034; }
+.weather-extra { margin-top: 3px; padding-top: 3px; border-top: 1px dotted #6aa6d8; font-size: 10px; color: #035; }
+.weather-days { display: flex; gap: 3px; margin-top: 5px; }
+.weather-days div { flex: 1; padding: 2px 0; font-size: 9px; background: #f4fbff; border: 1px solid #b9d8ef; }
+.weather-days b { display: block; color: #0066cc; }
+.weather-note { margin-top: 3px; font-size: 9px; color: #888; text-align: center; }
+
+/* 投票 */
+.poll-q { margin-bottom: 4px; font-size: 12px; font-weight: bold; color: #000080; }
+.poll-opt { display: block; padding: 2px 0 3px; font-size: 11px; border-bottom: 1px dotted #ddd; }
+.poll-opt input { margin: 0 4px 0 0; vertical-align: -1px; }
+.poll-bar-wrap { display: inline-block; width: 62px; height: 9px; margin: 0 3px 0 5px; background: #e9e9e9; border: 1px solid #999; vertical-align: 0; }
+.poll-bar { display: block; width: 0; height: 100%; background: linear-gradient(90deg,#ffd166,#ff922b); transition: width .5s ease; }
+.poll-pct { display: inline-block; width: 26px; font-size: 10px; color: #555; }
+.poll-total { margin-top: 3px; font-size: 10px; color: #666; }
+.poll-total b { color: #c00; }
+.poll-actions { display: flex; gap: 5px; margin-top: 5px; }
+#pollMsg { font-size: 10px; color: #06610f; min-height: 14px; margin-top: 2px; }
+
+/* 苦力怕宠物 */
+.pet-stage {
+  padding: 7px 4px 6px;
+  text-align: center;
+  background: linear-gradient(180deg,#cdeaff 0%,#a6d8f5 70%,#8fc76b 70%,#6fa84d 100%);
+  border: 1px solid #6a9ac0;
+}
+.creeper {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  border: 2px solid #1d2b16;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.3);
+  image-rendering: pixelated;
+  transform-origin: bottom center;
+  animation: creeperIdle 2.6s ease-in-out infinite;
+}
+@keyframes creeperIdle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.creeper.shake { animation: creeperShake .09s linear 16; }
+@keyframes creeperShake { 0%,100% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-2px,1px) rotate(-3deg); } 75% { transform: translate(2px,-1px) rotate(3deg); } }
+.pet-name { margin-top: 4px; font-size: 11px; font-weight: bold; color: #234; }
+.pet-say {
+  min-height: 30px;
+  margin-top: 4px;
+  padding: 3px 4px;
+  font-size: 10px;
+  color: #3b2f00;
+  background: #fffbe0;
+  border: 1px solid #d4b106;
+}
+.pet-actions { margin-top: 4px; }
+.pet-info { margin-top: 4px; font-size: 10px; color: #555; line-height: 1.6; }
+.pet-heart { color: #e64980; }
+
+/* ============ 页脚 ============ */
+.site-footer {
+  padding: 11px 12px 9px;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.9;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.16)),
+    linear-gradient(180deg, var(--banner1), var(--banner3));
+  border-top: 2px solid #000;
+}
+.site-footer a { color: #b9e4ff; text-decoration: underline; }
+.site-footer a:hover { color: #ffe066; background: transparent; }
+.site-footer .sep { color: #6f9ed0; margin: 0 5px; }
+.site-footer .powered { margin-top: 5px; font-size: 10px; color: #9fb8d8; }
+.footer-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 7px; }
+.web-badge {
+  width: 88px;
+  height: 31px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.7), 2px 2px 0 rgba(0,0,0,.35);
+  font-family: Tahoma, "SimSun", sans-serif;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: .4px;
+}
+.web-badge.b1 { background: linear-gradient(180deg,#2f7bff,#062a8a); }
+.web-badge.b2 { background: linear-gradient(180deg,#243b2a,#06140b); color: #7dff9a; border-color: #39ff6a; font-family: "Courier New", monospace; }
+.web-badge.b3 { background: linear-gradient(180deg,#ff8ac4,#a61e63); }
+.web-badge small { font-size: 7px; opacity: .85; }
+.web-badge b { font-size: 10px; }
+.web-badge::after { content: ""; }
+
+/* IE 状态栏 */
+.ie-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 8px;
+  font-family: Tahoma, "SimSun", sans-serif;
+  font-size: 10px;
+  color: #333;
+  background: #ece9d8;
+  border-top: 1px solid #fff;
+  box-shadow: inset 0 1px 0 #aca899;
+}
+.ie-statusbar .grow { flex: 1; }
+.ie-statusbar .cell { display: inline-flex; align-items: center; gap: 3px; padding: 0 2px; }
+.ie-statusbar .zone { border: 1px solid; border-color: #808080 #fff #fff #808080; padding: 0 4px; }
+
+/* ============ 固定装饰 / 广告 / 工具栏 ============ */
+#fx { position: fixed; inset: 0; z-index: 6; pointer-events: none; width: 100%; height: 100%; }
+#deco { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+#deco img { position: absolute; filter: drop-shadow(0 0 5px rgba(255,255,255,.5)); }
+#deco .f1 { left: 2.2%; top: 19%; width: 36px; animation: bobA 5.4s ease-in-out infinite; }
+#deco .f2 { right: 2.6%; top: 27%; width: 46px; animation: bobB 6.2s ease-in-out infinite; }
+#deco .f3 { right: 4.2%; bottom: 17%; width: 34px; animation: bobA 4.7s ease-in-out infinite reverse; }
+@keyframes bobA { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-13px) rotate(8deg); } }
+@keyframes bobB { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(11px) rotate(-9deg); } }
+#pendant {
+  position: fixed;
+  top: 0;
+  left: 12px;
+  z-index: 4;
+  width: 46px;
+  transform-origin: top center;
+  animation: pendSway 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+  pointer-events: none;
+}
+@keyframes pendSway { 0%,100% { transform: rotate(2.4deg); } 50% { transform: rotate(-2.4deg); } }
+
+#fxToolbar { position: fixed; right: 10px; bottom: 12px; z-index: 50; display: flex; flex-direction: column; gap: 6px; }
+.fx-btn {
+  width: 56px; height: 50px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  border: 2px outset #f9a;
+  background: linear-gradient(180deg,#ffd1ff,#ff99dd);
+  box-shadow: 2px 2px 0 rgba(0,0,0,.35);
+  animation: btnPulse 2.4s ease-in-out infinite;
+}
+.fx-btn:hover { transform: scale(1.06) rotate(-3deg); }
+.fx-btn:nth-child(2) { animation-delay: .7s; }
+.fx-btn .ico { font-size: 19px; line-height: 1; }
+.fx-btn .lbl { font-size: 9px; line-height: 12px; color: #8b0058; font-weight: bold; letter-spacing: .5px; text-shadow: 0 1px 0 #fff; }
+@keyframes btnPulse { 0%,100% { box-shadow: 2px 2px 0 rgba(0,0,0,.35); } 50% { box-shadow: 0 0 11px 3px #ff99dd, 2px 2px 0 rgba(0,0,0,.35); } }
+
+.floating-ad {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 49;
+  width: 166px;
+  padding: 6px 7px 7px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #3b2f00;
+  background: #fffbd0;
+  border: 2px solid #c00;
+  box-shadow: 4px 4px 8px rgba(0,0,0,.4);
+  animation: adBounceIn .7s ease-out both;
+}
+@keyframes adBounceIn { 0% { transform: translateY(30px) scale(.9); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.floating-ad .ad-x {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; background: #c00;
+  border: 1px solid #000;
+  font-size: 11px; font-weight: bold;
+  cursor: pointer;
+}
+.floating-ad .ad-title { color: #c00; font-weight: bold; font-size: 12px; animation: blink 1.2s steps(2) infinite; }
+.floating-ad b { color: #000080; }
+.floating-ad a { color: #0044aa; font-weight: bold; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 80;
+  transform: translate(-50%, 20px);
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0,0,40,.9);
+  border: 2px solid #35d6ff;
+  box-shadow: 0 0 12px rgba(53,214,255,.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ 响应式 ============ */
+@media (max-width: 1080px) {
+  .page-shell { width: auto; }
+  .main-grid { grid-template-columns: 204px minmax(0,1fr); }
+  .right-col {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 8px;
+    align-items: start;
+  }
+  .right-col .win98 { margin-bottom: 0; }
+  .right-col .pet-win { grid-column: span 1; }
+  #pendant { display: none; }
+}
+@media (max-width: 860px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .center-col { order: 1; }
+  .left-col { order: 2; }
+  .right-col { order: 3; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .left-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+  .left-col .win98 { margin-bottom: 0; }
+  .banner-inner { flex-direction: column; align-items: stretch; }
+  .banner-card { min-width: 0; transform: none; }
+  .site-title { font-size: 31px; }
+  .about-cols { grid-template-columns: 1fr; }
+  #deco .f3 { display: none; }
+  .floating-ad { display: none; }
+}
+@media (max-width: 620px) {
+  body { padding-bottom: 80px; }
+  .ie-menubar, .ie-toolbar { display: none; }
+  .page-shell { max-width: calc(100% - 10px); margin-top: 5px; }
+  .site-title { font-size: 26px; letter-spacing: 2px; }
+  .banner-tagline { font-size: 11px; }
+  .site-nav { gap: 3px; padding: 4px; }
+  .site-nav a { padding: 3px 8px; font-size: 12px; }
+  .main-grid { padding: 5px; gap: 6px; }
+  .left-col, .right-col { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .stats-row .stat:nth-child(2) { border-right: 0; }
+  .stats-row .stat:nth-child(-n+2) { border-bottom: 1px dotted #9fb4d8; }
+  .site-tbl .date, .site-tbl .no { display: none; }
+  .site-tbl .name { width: auto; }
+  .site-tbl .act { display: none; }
+  .hero-title { font-size: 18px; letter-spacing: 0; white-space: nowrap; }
+  .gb-post { grid-template-columns: 44px minmax(0,1fr); }
+  .gb-avatar { width: 40px; height: 40px; font-size: 20px; }
+  .gb-time { float: none; display: block; margin-top: 1px; }
+  .fx-btn { width: 48px; height: 44px; }
+  .fx-btn .ico { font-size: 16px; }
+  #fxToolbar { right: 6px; bottom: 6px; }
+  .footer-badges { gap: 4px; }
+  .web-badge { transform: scale(.92); }
+  .ie-statusbar { gap: 7px; font-size: 9px; flex-wrap: wrap; }
+  #deco img { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body id="top" class="theme-ice">
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="deco" aria-hidden="true">
+  <img class="f1" src="assets/float_music.gif" alt="">
+  <img class="f2" src="assets/float_butterfly.gif" alt="">
+  <img class="f3" src="assets/float_star.gif" alt="">
+</div>
+<img id="pendant" src="assets/pend_heart.gif" alt="" aria-hidden="true">
+
+<div class="page-shell">
+
+  <!-- ===== 假装是 IE6 ===== -->
+  <div class="ie-menubar" aria-hidden="true">
+    <span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span>
+  </div>
+  <div class="ie-toolbar" aria-hidden="true">
+    <span class="tb-btn">←</span><span class="tb-btn">→</span><span class="tb-btn">⟳</span><span class="tb-btn">🏠</span>
+    <span class="tb-sep"></span>
+    <div class="addr-row">
+      <span class="addr-label">地址(D)</span>
+      <span class="addr-box"><span class="ie-e">e</span>http://www.xiaozhouweb.com/~xz/</span>
+      <span class="tb-btn tb-go">转到</span>
+    </div>
+  </div>
+
+  <!-- ===== 顶部 Banner ===== -->
+  <div class="site-banner">
+    <div class="banner-inner">
+      <div>
+        <div class="site-title">❄ XZ·OS 的小窝 ❄</div>
+        <div class="banner-tagline">
+          ~ 个人主页 HomePage since 2003 · 用 FrontPage 2003 + 记事本 精心制作 ~
+          <span class="ver-badge">2026 千禧重制版</span>
+        </div>
+      </div>
+      <div class="banner-card">
+        <div class="bc-title">📧 联系站长</div>
+        <div>QQ：<b>1522463898</b>　群：<b>535414127</b></div>
+        <div>邮箱：<a href="mailto:1522463898@qq.com">1522463898@qq.com</a></div>
+        <div class="bc-tip">♪ 加我时请注明：来自个人主页</div>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="mq-group">
+          <span>★ 欢迎光临 XZ·OS 的小窝 ★</span>
+          <span class="hl">🎉 本站千禧年风格重制完成，Win98 窗口回来了！</span>
+          <span class="gr">🧱 MC 建筑工具箱 2.0 已上线</span>
+          <span class="bl">🔗 长期交换友情链接，来信必回</span>
+          <span>💾 计数器 / 留言 / 投票均为本地存储</span>
+          <span class="hl">📢 最佳浏览分辨率 1024×768</span>
+          <span>♪ 千千静听 8-bit 试听已开播</span>
+          <span class="gr">🧨 本站苦力怕君已实名上网，请勿投喂 TNT</span>
+        </div>
+        <div class="mq-group" aria-hidden="true">
+          <span>★ 欢迎光临 XZ·OS 的小窝 ★</span>
+          <span class="hl">🎉 本站千禧年风格重制完成，Win98 窗口回来了！</span>
+          <span class="gr">🧱 MC 建筑工具箱 2.0 已上线</span>
+          <span class="bl">🔗 长期交换友情链接，来信必回</span>
+          <span>💾 计数器 / 留言 / 投票均为本地存储</span>
+          <span class="hl">📢 最佳浏览分辨率 1024×768</span>
+          <span>♪ 千千静听 8-bit 试听已开播</span>
+          <span class="gr">🧨 本站苦力怕君已实名上网，请勿投喂 TNT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 导航 ===== -->
+  <nav class="site-nav">
+    <a href="#top" class="cur">🏠 首页</a>
+    <a href="#about">👨‍💻 关于我</a>
+    <a href="#sites">🧱 我的网站<span class="nav-new">NEW</span></a>
+    <a href="#diary">📔 网络日记</a>
+    <a href="#guestbook">✍ 留言板</a>
+    <a href="#links">🔗 友情链接</a>
+    <a href="https://qm.qq.com/q/nATEioyb9S" target="_blank" rel="noopener">📮 加 QQ 群</a>
+  </nav>
+
+  <div class="sys-strip">
+    <span><span class="dot"></span>系统运行正常 · 站长在线</span>
+    <span>🗄 数据存储：<span class="sys-badge">💾 本地模式 (localStorage)</span> 换台电脑就看不到留言啦</span>
+  </div>
+
+  <!-- ===== 三栏 ===== -->
+  <div class="main-grid">
+
+    <!-- ================= 左栏 ================= -->
+    <aside class="left-col">
+
+      <div class="win98">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">👤</span>个人资料</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:6px;">
+          <div class="avatar-box">
+            <div class="avatar-frame">
+              <img src="assets/qq-avatar.jpg" alt="XZ·OS 的 QQ 头像">
+              <span class="spark sp1">✦</span>
+              <span class="spark sp2">✦</span>
+              <span class="online-pill">在线</span>
+            </div>
+            <div class="nickname">XZ·小周</div>
+            <div class="nick-sub">全栈开发者 · 山东济南</div>
+          </div>
+
+          <div class="signature">
+            在自己的世界里，写喜欢的代码，盖喜欢的房子。<br>
+            欢迎光临，随便逛逛 ♡
+          </div>
+
+          <table class="info-tbl">
+            <tr><td>昵称</td><td>XZ·小周</td></tr>
+            <tr><td>身份</td><td>站长 / 全栈开发者</td></tr>
+            <tr><td>坐标</td><td>山东 · 济南</td></tr>
+            <tr><td>爱好</td><td>MC、Vibe Coding、FPS、开源折腾</td></tr>
+            <tr><td>本命</td><td>草方块 ▩</td></tr>
+            <tr><td>格言</td><td><span class="rainbow-text" style="background:linear-gradient(90deg,#c00,#f80,#ed0,#0a0,#08f,#60c,#c00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:bold;">先跑起来，再优化。</span></td></tr>
+            <tr><td>邮箱</td><td><a href="mailto:1522463898@qq.com">1522463898@qq.com</a></td></tr>
+            <tr><td>QQ群</td><td><a href="https://qm.qq.com/q/nATEioyb9S" target="_blank" rel="noopener">535414127</a></td></tr>
+          </table>
+
+          <div class="counter-wrap">
+            <div class="counter-label">★ 您是第 ★</div>
+            <div class="counter-digits" id="counterDigits">
+              <span class="digit">0</span><span class="digit">0</span><span class="digit">5</span><span class="digit">2</span><span class="digit">0</span><span class="digit">1</span><span class="digit">9</span>
+            </div>
+            <div class="counter-label">★ 位访客 ★</div>
+            <div class="counter-today">今日访问 <b id="todayCount">128</b> 人 · 当前在线 <b id="onlineNum">37</b> 人</div>
+          </div>
+
+          <div class="online-box">🟢 站点状态：<b>正常营业中</b> · 欢迎踩踩</div>
+        </div>
+      </div>
+
+      <div class="win98">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">🚩</span>热门网站导航</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body flush">
+          <ul class="side-list">
+            <li><a href="https://www.baidu.com" target="_blank" rel="noopener">百度一下，你就知道</a></li>
+            <li><a href="https://www.163.com" target="_blank" rel="noopener">网易 163.com</a></li>
+            <li><a href="https://www.sohu.com" target="_blank" rel="noopener">搜狐 ChinaRen</a></li>
+            <li><a href="https://www.qq.com" target="_blank" rel="noopener">腾讯 QQ.com</a></li>
+            <li><a href="https://www.bilibili.com" target="_blank" rel="noopener">哔哩哔哩 B站</a></li>
+            <li><a href="https://zh.minecraft.wiki" target="_blank" rel="noopener">Minecraft Wiki<span class="tag-new">NEW</span></a></li>
+            <li><a href="https://github.com/1522463898" target="_blank" rel="noopener">GitHub · 小周<span class="tag-new">HOT</span></a></li>
+            <li><a href="https://www.taobao.com" target="_blank" rel="noopener">淘宝网</a></li>
+            <li><a href="https://www.zhihu.com" target="_blank" rel="noopener">知乎</a></li>
+            <li><a href="https://web.archive.org" target="_blank" rel="noopener">互联网档案馆<span class="muted">考古</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="win98" id="links">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">💞</span>友情链接 · 互踩</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:6px;">
+          <div class="blogroll-card">
+            <div class="blogroll-avatar">🍀</div>
+            <div class="blogroll-info">
+              <div class="blogroll-name"><a href="https://luckyos.top/index.lucky" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ff0066,#ff9900,#0099ff,#9900ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none;font-weight:bold;">lucky 学习笔记分享</a></div>
+              <div class="blogroll-slogan">网络安全 / 教程 / 基础知识摘要</div>
+              <div class="blogroll-actions">
+                <button class="press-btn" id="brPress" type="button">踩一下 💗</button>
+                <span class="br-hits">已踩 <b id="brHits">128</b> 次</span>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10px;color:#666;line-height:1.7;">
+            🔔 本站长期交换友链，要求：能打开、有内容、不挂马。<br>
+            申请请 <a href="mailto:1522463898@qq.com?subject=申请友情链接">写信给站长</a> ♡
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ================= 中栏 ================= -->
+    <main class="center-col">
+
+      <div class="win98" id="home">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">🏡</span>首页 · 欢迎光临寒舍</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:6px;">
+
+          <div class="hero-postcard">
+            <div class="hero-title">❀ 歡迎光臨 XZ·OS 的個人主頁 ❀</div>
+            <div class="hero-sub">
+              📅 今天是 <b id="todayStr">2026年12月3日 星期四</b>
+              　🌤 济南 · 晴
+              　🎮 距离周末 <b id="weekendText">2 天</b>
+            </div>
+            <div class="hero-tags">
+              <span># 全栈开发</span><span># Minecraft</span><span># Vibe Coding</span><span># FPS 玩家</span><span># 开源折腾</span>
+            </div>
+          </div>
+
+          <div class="typing-line" id="typingLine"><span class="cursor"></span></div>
+
+          <div class="notice">
+            <div class="notice-title">📌 站长公告</div>
+            <ul>
+              <li><b>2026-12-03</b>：本站千禧年风格重制完成，Win98 窗口 + LED 计数器 + 像素宠物全部回归！</li>
+              <li><b>2026-12-01</b>：MC 建筑工具箱 2.0 上线 —— 格式互转 / 音乐制作 / 像素画，欢迎试用。</li>
+              <li><b>长期</b>：交换友情链接 ing，来信必回；QQ 群 <b>535414127</b> 欢迎来玩。</li>
+            </ul>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat"><span class="num" id="siteDays">8590</span><span class="lbl">小窝开张天数</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">上线网站</span></div>
+            <div class="stat"><span class="num">6</span><span class="lbl">开源仓库</span></div>
+            <div class="stat"><span class="num" id="onlineNum2">37</span><span class="lbl">此刻在线</span></div>
+          </div>
+
+          <div style="font-size:12px;color:#444;line-height:1.9;">
+            💡 <b>小提示：</b>右下角的 <b>🎨换肤</b> 可以切换冰蓝 / 樱粉 / 紫夜 / 草方块四套皮肤；
+            <b>✨特效</b> 能切换星尘、飘雪、樱花和像素方块。留言和投票都会存在你自己的浏览器里。
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bling-divider"></div>
+
+      <div class="win98" id="about">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">👨‍💻</span>关于我 · 我是谁？</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body">
+          <p class="about-lead">
+            你好！我是 <b>XZ·OS</b> 的站长，叫我 <b>小周</b> 就行。一名热爱
+            <span class="hl-pink">MC</span> 与 <span class="hl-blue">Vibe Coding</span> 的全栈开发者。
+          </p>
+          <p style="margin:0 0 7px;font-size:13px;line-height:1.9;color:#333;">
+            白天写 PHP / JavaScript，晚上在方块世界里盖房子；偶尔打两把 FPS，偶尔折腾服务器。
+            相信「先跑起来，再优化」，也相信每个像素都值得被认真对待。硬盘里一半是代码，一半是建筑存档。
+          </p>
+
+          <div class="about-cols">
+            <div>
+              <div style="font-weight:bold;color:#000080;font-size:12px;margin-bottom:3px;">📊 技能点（自评，仅供参考）</div>
+
+              <div class="skill-row">
+                <div class="skill-label"><span>HTML / CSS</span><b>92%</b></div>
+                <div class="skill-track"><div class="skill-fill" data-w="92"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-label"><span>JavaScript</span><b>88%</b></div>
+                <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-label"><span>PHP</span><b>85%</b></div>
+                <div class="skill-track"><div class="skill-fill pink" data-w="85"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-label"><span>MySQL</span><b>80%</b></div>
+                <div class="skill-track"><div class="skill-fill pink" data-w="80"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-label"><span>Linux 运维</span><b>75%</b></div>
+                <div class="skill-track"><div class="skill-fill green" data-w="75"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-label"><span>Minecraft 建筑</span><b>95%</b></div>
+                <div class="skill-track"><div class="skill-fill green" data-w="95"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-label"><span>Vibe Coding</span><b>100%</b></div>
+                <div class="skill-track"><div class="skill-fill" data-w="100"></div></div>
+              </div>
+            </div>
+
+            <div class="gear-box">
+              <h4>💾 我的装备栏</h4>
+              <table>
+                <tr><td>系统</td><td>Windows 11 / Ubuntu 26.04</td></tr>
+                <tr><td>开发</td><td>VS Code + Vibe Coding</td></tr>
+                <tr><td>服务</td><td>Nginx + PHP 8.2 + MySQL</td></tr>
+                <tr><td>托管</td><td>GitHub @1522463898</td></tr>
+                <tr><td>浏览器</td><td>Chrome（偶尔怀念 IE6）</td></tr>
+              </table>
+              <div class="mini-note">※ 以上配置真实有效，可接受建筑存档交换。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bling-divider"></div>
+
+      <div class="win98" id="sites">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">🧱</span>我的网站 · 作品展示</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:6px;">
+          <table class="site-tbl">
+            <thead>
+              <tr>
+                <th class="no">#</th>
+                <th>网站名称</th>
+                <th>一句话简介</th>
+                <th style="width:76px;">状态</th>
+                <th class="act">去看看</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="no">001</td>
+                <td class="name"><a href="https://1522463898.github.io/xz-os/" target="_blank" rel="noopener">XZ·OS 个人主页</a></td>
+                <td class="desc">你正在看的这个站，千禧年重制版</td>
+                <td><span class="status-pill on">🟢 运行中</span></td>
+                <td class="act"><a class="mini-link" href="https://1522463898.github.io/xz-os/" target="_blank" rel="noopener">访问</a></td>
+              </tr>
+              <tr>
+                <td class="no">002</td>
+                <td class="name"><a href="https://buildtool.xiaozhouweb.com/" target="_blank" rel="noopener">MC 建筑工具箱</a></td>
+                <td class="desc">格式互转 · 音乐制作 · 像素画</td>
+                <td><span class="status-pill on">🟢 运行中</span></td>
+                <td class="act"><a class="mini-link" href="https://buildtool.xiaozhouweb.com/" target="_blank" rel="noopener">访问</a></td>
+              </tr>
+              <tr>
+                <td class="no">003</td>
+                <td class="name"><a href="https://tool.xiaozhouweb.com/" target="_blank" rel="noopener">MC 建筑分享站</a></td>
+                <td class="desc">建筑图册 · 玩家投稿 · 一键导入</td>
+                <td><span class="status-pill on">🟢 运行中</span></td>
+                <td class="act"><a class="mini-link" href="https://tool.xiaozhouweb.com/" target="_blank" rel="noopener">访问</a></td>
+              </tr>
+              <tr>
+                <td class="no">004</td>
+                <td class="name"><a href="https://github.com/1522463898/xz-pan" target="_blank" rel="noopener">XZ 网盘 xz-pan</a></td>
+                <td class="desc">PHP + OpenList 自建网盘 · GPL-3.0</td>
+                <td><span class="status-pill open">🟠 开源</span></td>
+                <td class="act"><a class="mini-link" href="https://github.com/1522463898/xz-pan" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td class="no">005</td>
+                <td class="name"><a href="https://github.com/1522463898/xz-community" target="_blank" rel="noopener">XZ 社区</a></td>
+                <td class="desc">PHP + MySQL 社区站 · GPL-3.0</td>
+                <td><span class="status-pill open">🟠 开源</span></td>
+                <td class="act"><a class="mini-link" href="https://github.com/1522463898/xz-community" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td class="no">006</td>
+                <td class="name"><a href="https://github.com/1522463898" target="_blank" rel="noopener">GitHub @1522463898</a></td>
+                <td class="desc">全部开源项目与代码，欢迎 Star</td>
+                <td><span class="status-pill gh">⚪ 主页</span></td>
+                <td class="act"><a class="mini-link" href="https://github.com/1522463898" target="_blank" rel="noopener">访问</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tbl-foot">💡 更多项目持续更新中… 想看源码？去 GitHub 逛逛 →</div>
+        </div>
+      </div>
+
+      <div class="bling-divider"></div>
+
+      <div class="win98" id="diary">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">📔</span>网络日记 · 小周的心情手记</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:6px;">
+          <div class="diary-tabs">
+            <button class="d-tab active" type="button" data-cat="全部">全部</button>
+            <button class="d-tab" type="button" data-cat="技术">技术</button>
+            <button class="d-tab" type="button" data-cat="MC">MC</button>
+            <button class="d-tab" type="button" data-cat="游戏">游戏</button>
+            <button class="d-tab" type="button" data-cat="生活">生活</button>
+          </div>
+
+          <div id="diaryList">
+            <div class="diary-card" data-cat="技术">
+              <div class="d-head">
+                <span class="cat-tag 技术">技术</span>
+                <span class="d-title">把个人主页做回了 2003 年的样子</span>
+                <span class="d-mood">😆</span>
+              </div>
+              <div class="d-meta">2026-12-03<span class="sep">|</span>作者：小周<span class="sep">|</span>阅读(238)<span class="sep">|</span>评论(12)</div>
+              <div class="d-body">
+                折腾了一晚上：Win98 窗口、LED 计数器、还有会自己飘的星星。朋友说像他小时候上的个人主页，我说这就是目的。代码是新的，情怀是旧的。
+              </div>
+              <div class="d-actions">
+                <button class="like-btn" type="button" data-id="d1" data-count="12">♡ 赞 <span>12</span></button>
+                <a href="#guestbook">💬 去留言</a>
+              </div>
+            </div>
+
+            <div class="diary-card" data-cat="MC">
+              <div class="d-head">
+                <span class="cat-tag MC">MC</span>
+                <span class="d-title">生存服第 37 天：像素塔封顶</span>
+                <span class="d-mood">🥳</span>
+              </div>
+              <div class="d-meta">2026-11-28<span class="sep">|</span>作者：小周<span class="sep">|</span>阅读(412)<span class="sep">|</span>评论(28)</div>
+              <div class="d-body">
+                在服务器里用羊毛搭了一座 64×64 的像素塔，从底下看就是一个超大苦力怕脸。下一步准备把存档丢到 MC 建筑分享站，欢迎大家来拆（不是）。
+              </div>
+              <div class="d-actions">
+                <button class="like-btn" type="button" data-id="d2" data-count="28">♡ 赞 <span>28</span></button>
+                <a href="#guestbook">💬 去留言</a>
+              </div>
+            </div>
+
+            <div class="diary-card" data-cat="游戏">
+              <div class="d-head">
+                <span class="cat-tag 游戏">游戏</span>
+                <span class="d-title">排位日记：就差那一枪</span>
+                <span class="d-mood">😤</span>
+              </div>
+              <div class="d-meta">2026-11-20<span class="sep">|</span>作者：小周<span class="sep">|</span>阅读(356)<span class="sep">|</span>评论(19)</div>
+              <div class="d-body">
+                昨晚 12 点打到 1 点，最后一局 14:16 输了。队友说我枪法像洒水，我反驳说这是火力压制。今晚继续，谁也别拦我。
+              </div>
+              <div class="d-actions">
+                <button class="like-btn" type="button" data-id="d3" data-count="9">♡ 赞 <span>9</span></button>
+                <a href="#guestbook">💬 去留言</a>
+              </div>
+            </div>
+
+            <div class="diary-card" data-cat="生活">
+              <div class="d-head">
+                <span class="cat-tag 生活">生活</span>
+                <span class="d-title">给服务器搬了个新家</span>
+                <span class="d-mood">😌</span>
+              </div>
+              <div class="d-meta">2026-11-15<span class="sep">|</span>作者：小周<span class="sep">|</span>阅读(189)<span class="sep">|</span>评论(16)</div>
+              <div class="d-body">
+                周末把几个站点从旧机器迁到 Ubuntu 26.04，Nginx + PHP 8.2 一把过。迁移完盯着 uptime 一路上涨，比打游戏还爽。
+              </div>
+              <div class="d-actions">
+                <button class="like-btn" type="button" data-id="d4" data-count="16">♡ 赞 <span>16</span></button>
+                <a href="#guestbook">💬 去留言</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;text-align:right;font-size:11px;color:#888;">
+            📝 日记本由站长手动更新 · 最近更新 2026-12-03
+          </div>
+        </div>
+      </div>
+
+      <div class="bling-divider"></div>
+
+      <div class="win98" id="guestbook">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">✍</span>留言板 · 大家都在说什么？<span class="gb-count" id="gbCount">3 条</span></span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:7px;">
+          <div id="gbList"></div>
+
+          <div class="gb-form">
+            <div class="gb-form-title">📝 我要留言：</div>
+            <div class="gb-form-grid">
+              <label for="gbUser">昵称：</label>
+              <div>
+                <input id="gbUser" type="text" maxlength="12" value="匿名网友" style="width:150px;">
+                <span style="font-size:11px;color:#666;margin-left:6px;">表情：</span>
+                <select id="gbFace" aria-label="选择表情">
+                  <option value="😊">😊 微笑</option>
+                  <option value="😂">😂 大笑</option>
+                  <option value="😭">😭 哭泣</option>
+                  <option value="💕">💕 爱心</option>
+                  <option value="🌹">🌹 玫瑰</option>
+                  <option value="🐱">🐱 猫咪</option>
+                  <option value="🧱">🧱 方块</option>
+                </select>
+              </div>
+              <label for="gbMsg" class="full" style="grid-column:1/-1;">内容：</label>
+              <textarea id="gbMsg" class="full" rows="3" maxlength="200" placeholder="写点什么给小周~（最多 200 字，支持换行）"></textarea>
+            </div>
+            <div class="gb-form-actions" style="margin-top:5px;">
+              <button class="old-btn primary" id="gbSubmit" type="button">✍ 提交留言</button>
+              <button class="old-btn" id="gbClear" type="button">🗑 清空</button>
+              <span id="gbResult" role="status"></span>
+              <span class="hint">（留言保存在本机浏览器，刷新不丢）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ================= 右栏 ================= -->
+    <aside class="right-col">
+
+      <div class="win98">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">🎵</span>千千静听 · 播放中</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:4px;background:#222;">
+          <div class="player" id="player">
+            <div class="pl-title"><span>♪ TTPlayer v5.0.1</span><span class="pl-state" id="plState">■ 已停止</span></div>
+            <div class="pl-lcd">
+              <div class="pl-title"><span id="plIdx">曲目 01 / 03</span><span>8-BIT</span></div>
+              <div class="pl-song"><span id="songText">C418 - Sweden (Minecraft OST)　♡ 献给方块世界</span></div>
+              <div class="spectrum" id="plSpec" aria-hidden="true">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+              </div>
+              <div class="pl-time" id="plTime">00:00 / 03:35</div>
+            </div>
+            <div class="pl-controls">
+              <button class="pl-btn" id="plPrev" type="button" title="上一首">⏮</button>
+              <button class="pl-btn play" id="plPlay" type="button" title="播放 / 暂停">▶</button>
+              <button class="pl-btn stop" id="plStop" type="button" title="停止">⏹</button>
+              <button class="pl-btn" id="plNext" type="button" title="下一首">⏭</button>
+            </div>
+            <ul class="playlist" id="playlist">
+              <li class="active" data-track="0"><span class="idx">01</span>C418 - Sweden</li>
+              <li data-track="1"><span class="idx">02</span>C418 - Minecraft</li>
+              <li data-track="2"><span class="idx">03</span>周杰伦 - 七里香</li>
+            </ul>
+            <div class="pl-note">♪ 8-bit 试听为原创小循环，非原曲</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="win98">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">📅</span>万年历</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:5px;">
+          <div class="cal-head">
+            <button id="calPrev" type="button" aria-label="上个月">◀</button>
+            <span id="calCaption">2026 年 12 月</span>
+            <button id="calNext" type="button" aria-label="下个月">▶</button>
+          </div>
+          <table class="mini-cal">
+            <thead><tr><th class="sun">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th class="sat">六</th></tr></thead>
+            <tbody id="calBody"></tbody>
+          </table>
+          <div class="cal-tip">今天用红色闪烁显示</div>
+        </div>
+      </div>
+
+      <div class="win98">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">🌤</span>天气预报</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:5px;">
+          <div class="weather-box">
+            <div class="weather-city">🏙 山东 · 济南</div>
+            <div class="weather-icon">☀️</div>
+            <div class="weather-temp">-1°C / 8°C</div>
+            <div class="weather-desc">晴 · 西北风 3 级</div>
+            <div class="weather-extra">紫外线：弱　穿衣：羽绒服</div>
+          </div>
+          <div class="weather-days">
+            <div>明天<br>⛅<br><b>9 / -2</b></div>
+            <div>后天<br>☀️<br><b>7 / -3</b></div>
+            <div>周日<br>🌨<br><b>3 / -4</b></div>
+          </div>
+          <div class="weather-note">※ 站长目测，仅供参考（逃</div>
+        </div>
+      </div>
+
+      <div class="win98">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">📊</span>本周小调查</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:6px;">
+          <div class="poll-q">Q：你最喜欢 MC 的哪种玩法？</div>
+          <label class="poll-opt"><input type="radio" name="poll" value="0">建筑<span class="poll-bar-wrap"><span class="poll-bar" id="pollBar0"></span></span><span class="poll-pct" id="pollPct0">0%</span></label>
+          <label class="poll-opt"><input type="radio" name="poll" value="1">红石<span class="poll-bar-wrap"><span class="poll-bar" id="pollBar1"></span></span><span class="poll-pct" id="pollPct1">0%</span></label>
+          <label class="poll-opt"><input type="radio" name="poll" value="2">生存<span class="poll-bar-wrap"><span class="poll-bar" id="pollBar2"></span></span><span class="poll-pct" id="pollPct2">0%</span></label>
+          <label class="poll-opt"><input type="radio" name="poll" value="3">模组<span class="poll-bar-wrap"><span class="poll-bar" id="pollBar3"></span></span><span class="poll-pct" id="pollPct3">0%</span></label>
+          <label class="poll-opt"><input type="radio" name="poll" value="4">全都爱<span class="poll-bar-wrap"><span class="poll-bar" id="pollBar4"></span></span><span class="poll-pct" id="pollPct4">0%</span></label>
+          <div class="poll-total">已有 <b id="pollTotal">0</b> 人参与</div>
+          <div class="poll-actions">
+            <button class="old-btn" id="pollVote" type="button">✅ 投票</button>
+            <button class="old-btn" id="pollView" type="button">📊 查看</button>
+          </div>
+          <div id="pollMsg" role="status"></div>
+        </div>
+      </div>
+
+      <div class="win98 pet-win">
+        <div class="win-title">
+          <span class="wt-name"><span class="wt-icon">🐛</span>本站宠物 · 苦力怕君</span>
+          <span class="wt-btns"><span class="wt-btn">_</span><span class="wt-btn">▢</span><span class="wt-btn x">×</span></span>
+        </div>
+        <div class="win-body" style="padding:5px;">
+          <div class="pet-stage">
+            <div class="creeper" id="creeper" title="点我喂 TNT"></div>
+            <div class="pet-name">苦力怕君 · Creeper</div>
+          </div>
+          <div class="pet-say" id="petSay">Sssss… 记得备份存档！</div>
+          <div class="pet-actions">
+            <button class="old-btn pink" id="petFeed" type="button" style="font-size:11px;">🧨 喂它 TNT</button>
+          </div>
+          <div class="pet-info">
+            饥饿度：<span style="color:#2f8f3f;">██████████</span> 100%<br>
+            亲密度：<span class="pet-heart">♥♥♥</span>♡♡　危险度：★★★★★
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div><!-- /main-grid -->
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <div>
+      <a href="#about">关于我</a><span class="sep">|</span>
+      <a href="mailto:1522463898@qq.com">联系方式</a><span class="sep">|</span>
+      <a href="#guestbook">给我留言</a><span class="sep">|</span>
+      <a href="#links">友情链接</a><span class="sep">|</span>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+    <div style="margin-top:5px;">
+      © 2003-2026 ❄ XZ·OS ❄ Personal Homepage. All Rights Reserved.
+      <span class="sep">|</span>
+      用 ❤ + 记事本 + Vibe Coding 制作
+    </div>
+    <div>
+      鲁ICP备 00000000 号-1（玩梗，勿当真）
+      <span class="sep">|</span>
+      邮箱：<a href="mailto:1522463898@qq.com">1522463898@qq.com</a>
+      <span class="sep">|</span>
+      QQ 群：<a href="https://qm.qq.com/q/nATEioyb9S" target="_blank" rel="noopener">535414127</a>
+    </div>
+    <div class="powered">
+      Powered by HomePage V3.2 · 页面生成耗时 0.028 秒 · 最佳分辨率 1024×768 · IE6.0+ / Netscape 7.0
+    </div>
+    <div class="footer-badges">
+      <span class="web-badge b1"><small>BEST VIEWED</small><b>IE 6.0</b><small>1024 × 768</small></span>
+      <span class="web-badge b2"><small>POWERED BY</small><b>NOTEPAD</b><small>no framework</small></span>
+      <span class="web-badge b3"><small>MADE IN</small><b>JINAN · CN</b><small>since 2003</small></span>
+    </div>
+  </footer>
+
+  <div class="ie-statusbar" aria-hidden="true">
+    <span class="cell">✅ 完成</span>
+    <span class="cell zone">🌐 本地 Intranet</span>
+    <span class="cell">🛡 本地模式 · localStorage</span>
+    <span class="grow"></span>
+    <span class="cell">🔒 Internet</span>
+    <span class="cell" id="clock">21:30:00</span>
+  </div>
+
+</div><!-- /page-shell -->
+
+<!-- 右下角浮动小广告 -->
+<div class="floating-ad" id="floatAd">
+  <span class="ad-x" id="adClose" role="button" tabindex="0" aria-label="关闭广告">×</span>
+  <div class="ad-title">🔥 友情推荐 🔥</div>
+  <div><b>MC 建筑工具箱</b><br>格式互转 / 音乐制作 / 像素画<br>建筑党的瑞士军刀！</div>
+  <div style="margin-top:3px;"><a href="https://buildtool.xiaozhouweb.com/" target="_blank" rel="noopener">→ 点我前往 ←</a></div>
+  <div style="margin-top:2px;color:#999;font-size:9px;">点击右上角 × 关闭</div>
+</div>
+
+<!-- 右下角换肤 / 特效 -->
+<div id="fxToolbar">
+  <button class="fx-btn" id="themeBtn" type="button" title="换肤：冰蓝 / 樱粉 / 紫夜 / 草方块">
+    <span class="ico">🎨</span><span class="lbl" id="themeLabel">冰蓝</span>
+  </button>
+  <button class="fx-btn" id="fxBtn" type="button" title="飘落特效：星尘 / 飘雪 / 樱花 / 方块">
+    <span class="ico">✨</span><span class="lbl" id="fxLabel">星尘</span>
+  </button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   XZ·OS · 千禧年主页脚本
+   纯原生 JS，无依赖；数据存 localStorage
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, p) { return (p || document).querySelector(s); };
+  var $$ = function (s, p) { return Array.prototype.slice.call((p || document).querySelectorAll(s)); };
+  var pad2 = function (n) { return String(n).padStart(2, '0'); };
+  var WEEK = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+
+  function lsGet(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+  function lsSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  var toastTimer;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------------- 今天 / 周末 / 开站天数 ---------------- */
+  var now = new Date();
+  var todayStr = $('#todayStr');
+  if (todayStr) {
+    todayStr.textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + WEEK[now.getDay()];
+  }
+  var weekendText = $('#weekendText');
+  if (weekendText) {
+    var wd = now.getDay();
+    if (wd === 0 || wd === 6) weekendText.textContent = '周末快乐！';
+    else weekendText.textContent = (6 - wd) + ' 天';
+  }
+  var siteDays = $('#siteDays');
+  if (siteDays) {
+    var born = new Date(2003, 5, 1);
+    siteDays.textContent = Math.max(1, Math.floor((now - born) / 86400000));
+  }
+
+  /* ---------------- 访客计数器 ---------------- */
+  (function initCounter() {
+    var KEY = 'xz_y2k_visit_v1';
+    var v = lsGet(KEY, null) || { total: 52018, today: 128, date: '' };
+    if (v.date === dayKey(now)) {
+      v.today += 1;
+    } else {
+      v.today = 129;
+      v.date = dayKey(now);
+    }
+    v.total += 1;
+    lsSet(KEY, v);
+
+    var digits = $('#counterDigits');
+    if (digits) {
+      var str = String(v.total).padStart(7, '0');
+      digits.innerHTML = str.split('').map(function (ch) {
+        return '<span class="digit">' + ch + '</span>';
+      }).join('');
+    }
+    var tc = $('#todayCount');
+    if (tc) tc.textContent = v.today;
+
+    var online = 26 + Math.floor(Math.random() * 19);
+    function paintOnline() {
+      var a = $('#onlineNum'), b = $('#onlineNum2');
+      if (a) a.textContent = online;
+      if (b) b.textContent = online;
+    }
+    paintOnline();
+    setInterval(function () {
+      online = Math.max(18, Math.min(64, online + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 3))));
+      paintOnline();
+    }, 18000);
+  })();
+
+  /* ---------------- 状态栏时钟 ---------------- */
+  (function clock() {
+    var el = $('#clock');
+    if (!el) return;
+    function tick() {
+      var d = new Date();
+      el.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* ---------------- DOS 打字效果 ---------------- */
+  (function typing() {
+    var box = $('#typingLine');
+    if (!box) return;
+    var lines = [
+      'Microsoft Windows XP [版本 5.1.2600]',
+      '(C) 版权所有 1985-2001 Microsoft Corp.',
+      '',
+      'C:\\Documents and Settings\\XZ> cd 个人主页',
+      'C:\\Documents and Settings\\XZ\\个人主页> start index.html',
+      '',
+      '√ 正在连接 XZ·OS 小窝 ... 连接成功！',
+      '√ 带宽 10Mbps · 延迟 12ms · 心情良好',
+      '→ 欢迎光临，随便逛逛吧~'
+    ];
+    var text = lines.join('\n');
+    var i = 0;
+    var cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    var textNode = document.createTextNode('');
+    box.innerHTML = '';
+    box.appendChild(textNode);
+    box.appendChild(cursor);
+
+    function step() {
+      if (i >= text.length) return;
+      textNode.nodeValue += text.charAt(i);
+      i++;
+      var delay = 20;
+      if (text.charAt(i - 1) === '\n') delay = 160;
+      setTimeout(step, delay);
+    }
+    setTimeout(step, 450);
+  })();
+
+  /* ---------------- 技能条 ---------------- */
+  (function skills() {
+    var bars = $$('.skill-fill');
+    if (!bars.length) return;
+    setTimeout(function () {
+      bars.forEach(function (bar) {
+        var w = bar.getAttribute('data-w') || '0';
+        bar.style.width = w + '%';
+      });
+    }, 350);
+  })();
+
+  /* ---------------- 换肤 ---------------- */
+  var THEMES = [
+    { id: 'ice', label: '冰蓝' },
+    { id: 'pink', label: '樱粉' },
+    { id: 'violet', label: '紫夜' },
+    { id: 'grass', label: '草方块' }
+  ];
+  var themeIndex = 0;
+  (function themeInit() {
+    var saved = lsGet('xz_theme', 'ice');
+    var idx = THEMES.findIndex(function (t) { return t.id === saved; });
+    themeIndex = idx < 0 ? 0 : idx;
+    applyTheme();
+    var btn = $('#themeBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        themeIndex = (themeIndex + 1) % THEMES.length;
+        applyTheme();
+        lsSet('xz_theme', THEMES[themeIndex].id);
+        toast('已切换到「' + THEMES[themeIndex].label + '」皮肤');
+      });
+    }
+  })();
+  function applyTheme() {
+    document.body.className = 'theme-' + THEMES[themeIndex].id;
+    var label = $('#themeLabel');
+    if (label) label.textContent = THEMES[themeIndex].label;
+  }
+
+  /* ---------------- Canvas 飘落特效 ---------------- */
+  var FX_MODES = [
+    { id: 'star', label: '星尘' },
+    { id: 'snow', label: '飘雪' },
+    { id: 'sakura', label: '樱花' },
+    { id: 'pixel', label: '方块' }
+  ];
+  var fxMode = 0;
+  (function fxInit() {
+    var canvas = $('#fx');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    var particles = [];
+    var trail = [];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var saved = lsGet('xz_fx', 'star');
+    var idx = FX_MODES.findIndex(function (m) { return m.id === saved; });
+    fxMode = idx < 0 ? 0 : idx;
+    var label = $('#fxLabel');
+    if (label) label.textContent = FX_MODES[fxMode].label;
+
+    function size() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    function makeParticle(initial) {
+      var mode = FX_MODES[fxMode].id;
+      var p = {
+        x: Math.random() * W,
+        y: initial ? Math.random() * H : -20 - Math.random() * 60,
+        size: 2 + Math.random() * 3,
+        vy: .3 + Math.random() * .8,
+        vx: -.25 + Math.random() * .5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (-.02 + Math.random() * .04),
+        alpha: .35 + Math.random() * .55,
+        color: '#fff',
+        shape: mode
+      };
+      if (mode === 'snow') {
+        p.size = 1.4 + Math.random() * 2.6;
+        p.color = 'rgba(255,255,255,' + p.alpha + ')';
+        p.vy = .5 + Math.random() * 1.1;
+      } else if (mode === 'sakura') {
+        p.size = 3 + Math.random() * 4;
+        p.color = ['#ffb7d5','#ff8fc0','#ffd6e8','#f7a8c9'][Math.floor(Math.random() * 4)];
+        p.vy = .5 + Math.random() * .9;
+        p.vx = -.5 + Math.random();
+        p.alpha = .5 + Math.random() * .4;
+      } else if (mode === 'pixel') {
+        p.size = 3 + Math.floor(Math.random() * 5);
+        p.color = ['#6fbf4a','#8fdc5a','#4e9b35','#8a6642','#c9a06a'][Math.floor(Math.random() * 5)];
+        p.vy = .7 + Math.random() * 1.2;
+        p.alpha = .55 + Math.random() * .35;
+        p.vr = 0;
+      } else {
+        p.size = 1.5 + Math.random() * 3;
+        p.color = ['#ffffff','#ffe066','#8ff7ff','#ffb3e6'][Math.floor(Math.random() * 4)];
+        p.vy = .18 + Math.random() * .5;
+        p.alpha = .25 + Math.random() * .55;
+      }
+      return p;
+    }
+
+    function resetParticles() {
+      var count = W < 700 ? 26 : 48;
+      particles = [];
+      for (var i = 0; i < count; i++) particles.push(makeParticle(true));
+    }
+    resetParticles();
+
+    function drawStar(p) {
+      var s = p.size;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 2);
+      ctx.quadraticCurveTo(0, 0, s * 2, 0);
+      ctx.quadraticCurveTo(0, 0, 0, s * 2);
+      ctx.quadraticCurveTo(0, 0, -s * 2, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -s * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+      var mode = FX_MODES[fxMode].id;
+      particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > H + 30) { p.y = -20; p.x = Math.random() * W; }
+        if (p.x < -30) p.x = W + 20;
+        if (p.x > W + 30) p.x = -20;
+
+        if (mode === 'snow') {
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (mode === 'sakura') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * .55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (mode === 'pixel') {
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+          ctx.globalAlpha = p.alpha * .25;
+          ctx.fillRect(Math.round(p.x) + p.size, Math.round(p.y), 1, p.size);
+        } else {
+          drawStar(p);
+        }
+      });
+
+      // 鼠标尾迹
+      for (var i = trail.length - 1; i >= 0; i--) {
+        var t = trail[i];
+        t.life -= .016;
+        if (t.life <= 0) { trail.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, t.life) * .85;
+        ctx.fillStyle = '#fff7b0';
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.r * t.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(render);
+    }
+
+    if (!reduce) {
+      requestAnimationFrame(render);
+      window.addEventListener('mousemove', function (e) {
+        trail.push({ x: e.clientX, y: e.clientY, r: 2 + Math.random() * 2, life: 1 });
+        if (trail.length > 46) trail.shift();
+      }, { passive: true });
+    } else {
+      // 尊重减少动效：只画静态星点
+      particles.forEach(function (p) {
+        ctx.globalAlpha = p.alpha * .5;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * .5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    var fxBtn = $('#fxBtn');
+    if (fxBtn) {
+      fxBtn.addEventListener('click', function () {
+        fxMode = (fxMode + 1) % FX_MODES.length;
+        lsSet('xz_fx', FX_MODES[fxMode].id);
+        if (label) label.textContent = FX_MODES[fxMode].label;
+        resetParticles();
+        toast('飘落特效：' + FX_MODES[fxMode].label);
+      });
+    }
+  })();
+
+  /* ---------------- 友链互踩 ---------------- */
+  (function blogroll() {
+    var KEY = 'xz_br_lucky_v1';
+    var hits = lsGet(KEY, null);
+    var obj = hits || { count: 128, pressed: false };
+    var hitsEl = $('#brHits');
+    var btn = $('#brPress');
+    if (hitsEl) hitsEl.textContent = obj.count;
+    if (!btn) return;
+    if (obj.pressed) {
+      btn.disabled = true;
+      btn.textContent = '已踩 ✓';
+    }
+    btn.addEventListener('click', function () {
+      if (obj.pressed) return;
+      obj.count += 1;
+      obj.pressed = true;
+      lsSet(KEY, obj);
+      if (hitsEl) hitsEl.textContent = obj.count;
+      btn.disabled = true;
+      btn.textContent = '已踩 ✓';
+      toast('感谢踩踩！lucky 的小窝已收到你的脚印 ~');
+    });
+  })();
+
+  /* ---------------- 万年历 ---------------- */
+  (function calendar() {
+    var body = $('#calBody');
+    var cap = $('#calCaption');
+    if (!body || !cap) return;
+    var view = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    function render() {
+      var y = view.getFullYear(), m = view.getMonth();
+      cap.textContent = y + ' 年 ' + (m + 1) + ' 月';
+      var first = new Date(y, m, 1).getDay();
+      var days = new Date(y, m + 1, 0).getDate();
+      var html = '';
+      var day = 1;
+      for (var r = 0; r < 6; r++) {
+        html += '<tr>';
+        for (var c = 0; c < 7; c++) {
+          if ((r === 0 && c < first) || day > days) {
+            html += '<td class="empty"></td>';
+          } else {
+            var cls = [];
+            if (c === 0) cls.push('sun');
+            if (c === 6) cls.push('sat');
+            if (day === now.getDate() && m === now.getMonth() && y === now.getFullYear()) cls.push('today');
+            html += '<td class="' + cls.join(' ') + '">' + day + '</td>';
+            day++;
+          }
+        }
+        html += '</tr>';
+        if (day > days) break;
+      }
+      body.innerHTML = html;
+    }
+    render();
+    var prev = $('#calPrev'), next = $('#calNext');
+    if (prev) prev.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+    if (next) next.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+  })();
+
+  /* ---------------- 投票 ---------------- */
+  (function poll() {
+    var KEY = 'xz_poll_v1';
+    var defaultData = { votes: [128, 96, 210, 154, 88], day: '', choice: null };
+    var data = lsGet(KEY, null) || defaultData;
+    if (!data.votes || data.votes.length !== 5) data = defaultData;
+
+    function total() { return data.votes.reduce(function (a, b) { return a + b; }, 0); }
+
+    function render() {
+      var t = total();
+      var totalEl = $('#pollTotal');
+      if (totalEl) totalEl.textContent = t;
+      data.votes.forEach(function (v, i) {
+        var pct = t ? Math.round(v / t * 100) : 0;
+        var bar = $('#pollBar' + i);
+        var pctEl = $('#pollPct' + i);
+        if (bar) bar.style.width = pct + '%';
+        if (pctEl) pctEl.textContent = pct + '%';
+      });
+      if (data.choice !== null && data.choice !== undefined) {
+        var radio = document.querySelector('input[name="poll"][value="' + data.choice + '"]');
+        if (radio) radio.checked = true;
+      }
+    }
+    render();
+
+    var voteBtn = $('#pollVote');
+    if (voteBtn) {
+      voteBtn.addEventListener('click', function () {
+        var sel = document.querySelector('input[name="poll"]:checked');
+        var msg = $('#pollMsg');
+        if (!sel) { if (msg) msg.textContent = '先选一个再投嘛~ (｡•́︿•̀｡)'; return; }
+        if (data.day === dayKey()) {
+          if (msg) msg.textContent = '今天已经投过啦，明天再来 ♡';
+          toast('一天只能投一次哦~');
+          return;
+        }
+        var idx = parseInt(sel.value, 10);
+        data.votes[idx] += 1;
+        data.day = dayKey();
+        data.choice = idx;
+        lsSet(KEY, data);
+        render();
+        if (msg) msg.textContent = '投票成功！谢谢参与 ♡';
+        toast('投票成功，感谢参与！');
+      });
+    }
+    var viewBtn = $('#pollView');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', function () {
+        render();
+        var msg = $('#pollMsg');
+        if (msg) msg.textContent = '结果已刷新，共 ' + total() + ' 人参与。';
+      });
+    }
+  })();
+
+  /* ---------------- 日记筛选 / 点赞 ---------------- */
+  (function diary() {
+    var tabs = $$('.d-tab');
+    var cards = $$('#diaryList .diary-card');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        var cat = tab.getAttribute('data-cat');
+        cards.forEach(function (card) {
+          card.style.display = (cat === '全部' || card.getAttribute('data-cat') === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    var LIKE_KEY = 'xz_diary_likes_v1';
+    var likes = lsGet(LIKE_KEY, {});
+    $$('.like-btn').forEach(function (btn) {
+      var id = btn.getAttribute('data-id');
+      var base = parseInt(btn.getAttribute('data-count') || '0', 10);
+      var span = btn.querySelector('span');
+      if (likes[id]) {
+        btn.classList.add('liked');
+        btn.disabled = true;
+        btn.innerHTML = '♥ 已赞 <span>' + (base + 1) + '</span>';
+      }
+      btn.addEventListener('click', function () {
+        if (likes[id]) return;
+        likes[id] = true;
+        lsSet(LIKE_KEY, likes);
+        if (span) span.textContent = base + 1;
+        btn.classList.add('liked');
+        btn.disabled = true;
+        btn.innerHTML = '♥ 已赞 <span>' + (base + 1) + '</span>';
+        toast('已点赞，谢谢喜欢这篇日记 ♡');
+      });
+    });
+  })();
+
+  /* ---------------- 留言板 ---------------- */
+  (function guestbook() {
+    var KEY = 'xz_guestbook_v1';
+    var SEEDS = [
+      {
+        floor: 3, user: 'Lucky', face: '🍀', ip: '113.128.xx.xx',
+        time: '2026-12-03 09:12',
+        text: '从 luckyos.top 过来踩踩～ 小周的新主页太有那味儿了，Win98 窗口直接给我看哭了。友链已挂！',
+        reply: '谢谢 Lucky！友链已回访，笔记站做得很用心，一起加油 ♡'
+      },
+      {
+        floor: 2, user: '跑路科技·FHB', face: '🧪', ip: '27.211.xx.xx',
+        time: '2026-12-02 23:47',
+        text: 'FHB UI 用户前来报到！工具箱什么时候更新？MC 建筑群 500 人等你发版 (๑•̀ㅂ•́)و'
+      },
+      {
+        floor: 1, user: '阿豆', face: '🐱', ip: '61.50.xx.xx',
+        time: '2026-12-02 20:05',
+        text: '路过～ 这个 LED 计数器居然真的会加 1，太感动了。已加入收藏夹！'
+      }
+    ];
+    var userPosts = lsGet(KEY, []);
+    if (!Array.isArray(userPosts)) userPosts = [];
+
+    var list = $('#gbList');
+    var countEl = $('#gbCount');
+    if (!list) return;
+
+    function floorBadge(n) {
+      if (n === 1) return '沙发 1F';
+      if (n === 2) return '板凳 2F';
+      if (n === 3) return '地板 3F';
+      return n + 'F';
+    }
+    function avatarStyle(i) {
+      var bgs = [
+        'linear-gradient(135deg,#fff6c9,#ffd6ec)',
+        'linear-gradient(135deg,#d9f2ff,#c7d2fe)',
+        'linear-gradient(135deg,#e6ffd9,#bbf7d0)',
+        'linear-gradient(135deg,#ffe0e0,#ffc9c9)'
+      ];
+      return bgs[i % bgs.length];
+    }
+
+    function render(freshFloor) {
+      var all = userPosts.concat(SEEDS);
+      all.sort(function (a, b) { return b.floor - a.floor; });
+      list.innerHTML = all.map(function (p, i) {
+        var fresh = (freshFloor && p.floor === freshFloor) ? ' fresh' : '';
+        return '<div class="gb-post' + fresh + '">' +
+          '<div class="gb-avatar" style="background:' + avatarStyle(i) + ';">' + (p.face || '😊') + '</div>' +
+          '<div class="gb-main">' +
+            '<div class="gb-head">' +
+              '<span class="user">' + escapeHtml(p.user) + '</span> ' +
+              '<span>(' + escapeHtml(p.ip || '127.0.0.1') + ')</span>' +
+              '<span class="gb-floor">' + floorBadge(p.floor) + '</span>' +
+              '<span class="gb-time">' + escapeHtml(p.time) + '</span>' +
+            '</div>' +
+            '<div class="gb-body">' + escapeHtml(p.text).replace(/\n/g, '<br>') + '</div>' +
+            (p.reply ? '<div class="gb-owner-reply"><b>🛠 站长回复：</b>' + escapeHtml(p.reply) + '</div>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+      if (countEl) countEl.textContent = all.length + ' 条';
+    }
+    render();
+
+    var submit = $('#gbSubmit');
+    var clear = $('#gbClear');
+    var result = $('#gbResult');
+
+    if (clear) {
+      clear.addEventListener('click', function () {
+        var msg = $('#gbMsg');
+        if (msg) msg.value = '';
+        if (result) result.textContent = '';
+      });
+    }
+
+    if (submit) {
+      submit.addEventListener('click', function () {
+        var user = ($('#gbUser').value || '匿名网友').trim().slice(0, 12) || '匿名网友';
+        var face = $('#gbFace').value || '😊';
+        var text = ($('#gbMsg').value || '').trim();
+        if (text.length < 2) {
+          if (result) result.textContent = '至少写两个字嘛~';
+          toast('留言太短啦，再写一点吧');
+          return;
+        }
+        if (text.length > 200) text = text.slice(0, 200);
+        var maxFloor = SEEDS.reduce(function (m, p) { return Math.max(m, p.floor); }, 0);
+        userPosts.forEach(function (p) { if (p.floor > maxFloor) maxFloor = p.floor; });
+        var d = new Date();
+        var post = {
+          floor: maxFloor + 1,
+          user: user,
+          face: face,
+          ip: '127.0.0.1',
+          time: dayKey(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()),
+          text: text
+        };
+        userPosts.push(post);
+        lsSet(KEY, userPosts);
+        render(post.floor);
+        $('#gbMsg').value = '';
+        if (result) result.textContent = '留言成功！谢谢你的脚印 ♡';
+        toast('留言已发布，感谢来访！');
+      });
+    }
+  })();
+
+  /* ---------------- 苦力怕宠物 ---------------- */
+  (function pet() {
+    var creeper = $('#creeper');
+    if (!creeper) return;
+    var ROWS = [
+      'abbbbbaa',
+      'bbabbbbb',
+      'bkkbbkkb',
+      'bkkbbkkb',
+      'bbbkkbbb',
+      'bbkkkkbb',
+      'bbkkkkbb',
+      'bbkbbkbb'
+    ];
+    var PALETTE = { a: '#8fdc5a', b: '#6cc247', k: '#1d2b16' };
+    var html = '';
+    ROWS.forEach(function (row) {
+      row.split('').forEach(function (ch) {
+        html += '<span style="background:' + (PALETTE[ch] || '#6cc247') + '"></span>';
+      });
+    });
+    creeper.innerHTML = html;
+    creeper.style.gridTemplateRows = 'repeat(8, 1fr)';
+    $$('span', creeper).forEach(function (cell) {
+      cell.style.display = 'block';
+    });
+
+    var busy = false;
+    var feed = $('#petFeed');
+    var say = $('#petSay');
+    function trigger() {
+      if (busy) return;
+      busy = true;
+      creeper.classList.add('shake');
+      if (say) say.textContent = 'Sssss… 不要喂 TNT 啊！(╯°□°）╯';
+      toast('苦力怕君：要炸啦要炸啦！');
+      setTimeout(function () {
+        creeper.classList.remove('shake');
+        if (say) say.textContent = 'Sssss… 记得备份存档！';
+        busy = false;
+      }, 2300);
+    }
+    creeper.addEventListener('click', trigger);
+    if (feed) feed.addEventListener('click', trigger);
+  })();
+
+  /* ---------------- 千千静听（8-bit 试听） ---------------- */
+  (function player() {
+    var player = $('#player');
+    if (!player) return;
+    var TRACKS = [
+      { name: 'C418 - Sweden (Minecraft OST)　♡ 献给方块世界', len: 215, tempo: 215, root: 261.63 },
+      { name: 'C418 - Minecraft　♡ 那个熟悉的钢琴，8-bit 版', len: 254, tempo: 245, root: 293.66 },
+      { name: '周杰伦 - 七里香　♡ 窗外的麻雀，在电线杆上多嘴', len: 299, tempo: 200, root: 261.63 }
+    ];
+    var MELODY = [0, 7, 12, 7, 3, 10, 15, 10, 5, 12, 17, 12];
+    var idx = 0;
+    var elapsed = 0;
+    var playing = false;
+    var audioCtx = null;
+    var master = null;
+    var noteTimer = null;
+    var timeTimer = null;
+    var noteStep = 0;
+
+    var stateEl = $('#plState');
+    var idxEl = $('#plIdx');
+    var songEl = $('#songText');
+    var timeEl = $('#plTime');
+    var playBtn = $('#plPlay');
+    var playlist = $('#playlist');
+
+    function fmt(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+    }
+    function paintTrack() {
+      var t = TRACKS[idx];
+      if (songEl) songEl.textContent = t.name + '　　';
+      if (idxEl) idxEl.textContent = '曲目 ' + pad2(idx + 1) + ' / ' + pad2(TRACKS.length);
+      if (timeEl) timeEl.textContent = fmt(elapsed) + ' / ' + fmt(t.len);
+      if (playlist) {
+        $$('li', playlist).forEach(function (li, i) {
+          li.classList.toggle('active', i === idx);
+        });
+      }
+    }
+    function setState(txt) {
+      if (stateEl) stateEl.textContent = txt;
+    }
+    function ensureAudio() {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        audioCtx = new AC();
+        master = audioCtx.createGain();
+        master.gain.value = 0.55;
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 2100;
+        master.connect(filter);
+        filter.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return true;
+    }
+    function beep(freq, dur, type, vol) {
+      if (!audioCtx || !master) return;
+      var t = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = type || 'square';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.045, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    }
+    function noteTick() {
+      if (!playing) return;
+      var t = TRACKS[idx];
+      var semi = MELODY[noteStep % MELODY.length];
+      var freq = t.root * Math.pow(2, semi / 12);
+      beep(freq, 0.17, 'square', 0.04);
+      if (noteStep % 4 === 0) {
+        beep(t.root / 2, 0.26, 'triangle', 0.035);
+      }
+      noteStep++;
+    }
+    function startNoteLoop() {
+      clearInterval(noteTimer);
+      noteStep = 0;
+      noteTick();
+      noteTimer = setInterval(noteTick, TRACKS[idx].tempo);
+    }
+    function stopNoteLoop() { clearInterval(noteTimer); noteTimer = null; }
+
+    function startTimeLoop() {
+      clearInterval(timeTimer);
+      timeTimer = setInterval(function () {
+        if (!playing) return;
+        elapsed += 1;
+        if (elapsed > TRACKS[idx].len) elapsed = 0;
+        paintTrack();
+      }, 1000);
+    }
+    function stopTimeLoop() { clearInterval(timeTimer); timeTimer = null; }
+
+    function play() {
+      if (!ensureAudio()) { toast('当前浏览器不支持 WebAudio，播放器只能看不能听~'); return; }
+      if (playing) {
+        playing = false;
+        player.classList.remove('playing');
+        stopNoteLoop();
+        stopTimeLoop();
+        setState('⏸ 暂停');
+        if (playBtn) playBtn.textContent = '▶';
+        return;
+      }
+      playing = true;
+      player.classList.add('playing');
+      setState('▶ 播放中');
+      if (playBtn) playBtn.textContent = '⏸';
+      startNoteLoop();
+      startTimeLoop();
+    }
+    function stopAll() {
+      playing = false;
+      player.classList.remove('playing');
+      stopNoteLoop();
+      stopTimeLoop();
+      elapsed = 0;
+      setState('■ 已停止');
+      if (playBtn) playBtn.textContent = '▶';
+      paintTrack();
+    }
+    function selectTrack(i) {
+      idx = (i + TRACKS.length) % TRACKS.length;
+      elapsed = 0;
+      paintTrack();
+      if (playing) {
+        startNoteLoop();
+        startTimeLoop();
+      }
+    }
+
+    paintTrack();
+    if (playBtn) playBtn.addEventListener('click', play);
+    var stopBtn = $('#plStop');
+    if (stopBtn) stopBtn.addEventListener('click', function () { stopAll(); toast('播放器已停止'); });
+    var prevBtn = $('#plPrev');
+    if (prevBtn) prevBtn.addEventListener('click', function () { selectTrack(idx - 1); });
+    var nextBtn = $('#plNext');
+    if (nextBtn) nextBtn.addEventListener('click', function () { selectTrack(idx + 1); });
+    if (playlist) {
+      playlist.addEventListener('click', function (e) {
+        var li = e.target.closest('li[data-track]');
+        if (!li) return;
+        selectTrack(parseInt(li.getAttribute('data-track'), 10));
+        toast('已切换到：' + TRACKS[idx].name.split('　')[0]);
+      });
+    }
+    // 页面隐藏时暂停音符，避免后台一直响
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && playing) {
+        playing = false;
+        player.classList.remove('playing');
+        stopNoteLoop();
+        stopTimeLoop();
+        setState('⏸ 暂停');
+        if (playBtn) playBtn.textContent = '▶';
+      }
+    });
+  })();
+
+  /* ---------------- 广告关闭 ---------------- */
+  (function ad() {
+    var ad = $('#floatAd');
+    var close = $('#adClose');
+    if (!ad || !close) return;
+    function bye() { ad.style.display = 'none'; }
+    close.addEventListener('click', bye);
+    close.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bye(); }
+    });
+  })();
+
+  /* ---------------- 导航高亮（滚动时） ---------------- */
+  (function navHighlight() {
+    var links = $$('.site-nav a[href^="#"]');
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (id && id !== 'top') map[id] = a;
+    });
+    var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !sections.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('cur'); });
+          var a = map[entry.target.id];
+          if (a) a.classList.add('cur');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  })();
+
+})();
+</script>
+</body>
+</html>

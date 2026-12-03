@@ -1,2 +1,6 @@
 data/counter.json
 *.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

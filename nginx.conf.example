@@ -1,0 +1,51 @@
+# XZ·OS 千禧年主页 · Nginx 示例
+# 复制到 /etc/nginx/sites-available/xz-y2k-home 后按需修改
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    # 改成你的域名；没有域名就写服务器 IP
+    server_name example.com www.example.com;
+
+    root /var/www/xz-y2k-home;
+    index index.php index.html;
+
+    charset utf-8;
+    client_max_body_size 2m;
+
+    # 计数器数据目录禁止外部访问
+    location ^~ /data/ {
+        deny all;
+        return 403;
+    }
+
+    # 隐藏文件
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+
+        # 用 `ls /run/php/` 查到的实际 socket 替换下面这行
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    # 静态资源缓存
+    location ~* \.(jpg|jpeg|png|gif|webp|svg|ico|css|js)$ {
+        expires 7d;
+        access_log off;
+        try_files $uri =404;
+    }
+
+    # 日志（可选）
+    access_log /var/log/nginx/xz-y2k-home.access.log;
+    error_log  /var/log/nginx/xz-y2k-home.error.log;
+}
